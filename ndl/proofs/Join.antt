@@ -1,0 +1,64 @@
+from RattleGenerated.Prelude use ThisTarget
+mod Join ⦃this_target : ThisTarget⦄ where
+use Prim.Native.Nat as Nat
+from Prim.Native.Nat use suc, zero, ℕ
+from Rattle.lemmas.specs.Floats use real
+from Rattle.lemmas.specs.Prelude use
+    Float, atom, follows, linear, rat, whole, ℚ, ℝ, ℝ_field, 𝟘, 𝟙, ◌&◌, ◌+◌, ◌-◌, ◌≡◌, ◌≤±◌, ◌≤◌
+from Rattle.lemmas.specs.Reals use bit, up_to
+from Rattle.ndl.crate.proofs.Current use mvalue_moves, traj_moves
+from Rattle.ndl.crate.proofs.Table use Entry, as_bits_a, as_bits_c, lookup, rates, same
+from Rattle.ndl.specs use LimitNear, Row, SafeUpTo, Within, coeff_a, coeff_c, half_times, kept, loading, mvalue, tolerated, traj
+from RattleGenerated.Prelude use List, Some
+from native.List use get_elem?
+from std.Path use ap, sym, ◌∙◌
+
+mod _ {n : ℕ} {ta tc : ℚ} {k a c p pi g ps limit : Float} (entry : Entry n ta tc k a c)
+    (hp : Within 7 p) (hpi : Within 7 pi) (hg : Within 1 g) (hps : Within 2 ps)
+    (lim : LimitNear a c g ps limit) where
+  unfolding follows
+
+  drift : (m : ℕ) → m Nat.≤ 1048577
+      → traj (real p) (real pi) (real k) m - traj (real p) (real pi) (𝟙 - kept n) m ≤± bit 26
+  drift m few =
+      linear
+        (traj_moves (real p) (real pi) (real k) (𝟙 - kept n)
+           (hp.1, linear hp.0.1 (reify atom)) (hpi.1, linear hpi.0.1 (reify atom))
+           (entry.rate.1, linear entry.rate.0.1 (reify atom))
+           (linear entry.share (reify atom)) entry.near-k m
+         & up_to 1048577 m few)
+        (reify atom)
+
+  tolerance : mvalue (real a) (real c) (real g) (real ps) - mvalue (rat ta) (rat tc) (real g) (real ps)
+      ≤± bit 48
+  tolerance =
+      mvalue_moves _ _ _ _ _ _ (hg.1, linear hg.0.1 (reify atom)) (hps.1, linear hps.0.1 (reify atom))
+        entry.near-a entry.near-c
+
+  pub stays_safe : (m : ℕ) → m Nat.≤ 1048576
+      → real p ≤ real limit
+      → SafeUpTo p pi k limit m
+      → (j : ℕ) → j Nat.≤ m
+      → traj (real p) (real pi) (𝟙 - kept n) j ≤ mvalue (rat ta) (rat tc) (real g) (real ps)
+  stays_safe m few start safe zero below = linear (start & lim.1 & tolerance) (reify atom)
+  stays_safe m few start safe (suc j) below =
+      linear (safe j omega & lim.1 & tolerance & drift (suc j) omega) (reify atom)
+
+  pub reaches : (m : ℕ) → m Nat.≤ 1048577
+      → real limit ≤ traj (real p) (real pi) (real k) m + bit 24
+      → mvalue (rat ta) (rat tc) (real g) (real ps)
+        ≤ traj (real p) (real pi) (𝟙 - kept n) m + bit 18
+  reaches m few over = linear (over & lim.2 & tolerance & drift m few) (reify atom)
+
+-- A row of the model for compartment j = i has the constants that the code read at i.
+pub at : (ps0 : List Float) (i j : ℕ) → j ≡ i → i Nat.< 16
+    → (row : Row ps0 j) (p k a c : Float)
+    → get_elem? ps0 i ≡ Some p
+    → get_elem? rates i ≡ Some k → get_elem? as_bits_a i ≡ Some a → get_elem? as_bits_c i ≡ Some c
+    → (row.p ≡ p) × Entry row.n row.a row.c k a c
+at ps0 i j now below row p k a c is-p is-k is-a is-c =
+    (same (sym row.starts ∙ (ap (get_elem? ps0) now ∙ is-p)),
+     lookup i below k a c is-k is-a is-c row.n row.a row.c
+       (ap (get_elem? half_times) (sym now) ∙ row.half)
+       (ap (get_elem? coeff_a) (sym now) ∙ row.is-a)
+       (ap (get_elem? coeff_c) (sym now) ∙ row.is-c))

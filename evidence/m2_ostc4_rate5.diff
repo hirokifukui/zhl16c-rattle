@@ -1,0 +1,41 @@
+--- a/ndl/src/lib.rt
++++ b/ndl/src/lib.rt
+@@ -6,7 +6,7 @@
+ /// The share of the pressure gap that each compartment closes in 10 s: 1 - 2^(-10 s / half-time).
+ const RATE: [f64; 16] = [
+     0.022840031565754045, 0.014336801359812426, 0.009199386734770677, 0.006225112392870288,
+-    0.004269545762670761, 0.00301176178733261, 0.002125262000317827, 0.0014991936573782861,
++    0.00469545740634203, 0.00301176178733261, 0.002125262000317827, 0.0014991936573782861,
+     0.0010592966230522833, 0.0007909509380171856, 0.0006175874501086381, 0.0004832494320619191,
+     0.00037869722722236646, 0.0002961728759809447, 0.00023195006348248332, 0.00018191184588104087,
+ ];
+--- a/ndl/proofs/Table.antt
++++ b/ndl/proofs/Table.antt
+@@ -130,15 +130,15 @@
+     }
+ 
+ -- Compartment 5: half-time 1620 s
+-pub entry-4 : Entry 1620 (6200 // 10000) (10000 // 8126) (float_of_bits binary64 4571572473278369106)
++pub entry-4 : Entry 1620 (6200 // 10000) (10000 // 8126) (float_of_bits binary64 4572063515971420160)
+     (float_of_bits binary64 4603759683083215831) (float_of_bits binary64 4608221028903597559)
+ unfolding follows
+ entry-4 =
+     let halves = ten_halvings 1620
+       (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+-    let q = bracket 1620 78889894248717334664311734272 78889894248717405033055911936 (kept 1620) (whole S) refl
++    let q = bracket 1620 78856150051795829970098454528 78856150051795900338842632192 (kept 1620) (whole S) refl
+       (kept_nonneg 1620) halves omega omega omega in
+-    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4571572473278369106) (rat (2461225562343081 // 576460752303423488)) =
++    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4572063515971420160) (rat (5041709 // 1073741824)) =
+       check (literal binary64 _) (linear tt (reify atom)) in
+     let a : Near (whole 2) (bit 51) (float_of_bits binary64 4603759683083215831) (rat (6200 // 10000)) =
+       check (literal binary64 _) (linear tt (reify atom)) in
+@@ -435,7 +435,7 @@
+     float_of_bits binary64 4579418225078555656,
+     float_of_bits binary64 4576456707178909479,
+     float_of_bits binary64 4573827088100017686,
+-    float_of_bits binary64 4571572473278369106,
++    float_of_bits binary64 4572063515971420160,
+     float_of_bits binary64 4569091072389050287,
+     float_of_bits binary64 4567046943052492821,
+     float_of_bits binary64 4564556633327588414,

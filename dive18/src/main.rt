@@ -1,0 +1,22 @@
+#![targets("x86_64-linux")]
+
+//! The no-decompression limit at 18 m on air, from surface saturation, with gradient factor 0.85,
+//! as an exit status in whole minutes, rounded down. 255 stands for `None`, which `ndl` returns
+//! if the limit is already passed, or within 2^-18 bar. Sea level is 1.01325 bar, 10 m of water is 1 bar, and water vapour is 0.0627 bar.
+
+use ndl::ndl;
+
+/// Nitrogen in bar at the surface and at 18 m: 0.79 (1.01325 - 0.0627) and 0.79 (2.81325 - 0.0627).
+const SURFACE: f64 = 0.7509345;
+const INSPIRED: f64 = 2.1729345;
+
+#[total]
+fn main() -> u8
+    ensures { specs.Minutes result }
+{
+    let start = [SURFACE; 16];
+    match ndl(&start, INSPIRED, 0.85, 1.01325, 1500) {
+        Some(steps) => (steps / 6) as u8,
+        None => 255,
+    }
+}

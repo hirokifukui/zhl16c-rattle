@@ -1,0 +1,41 @@
+--- a/ndl/src/lib.rt
++++ b/ndl/src/lib.rt
+@@ -8,7 +8,7 @@
+     0.022840031565754045, 0.014336801359812426, 0.009199386734770677, 0.006225112392870288,
+     0.004269545762670761, 0.00301176178733261, 0.002125262000317827, 0.0014991936573782861,
+     0.0010592966230522833, 0.0007909509380171856, 0.0006175874501086381, 0.0004832494320619191,
+-    0.00037869722722236646, 0.0002961728759809447, 0.00023195006348248332, 0.00018191184588104087,
++    0.00037869722722236646, 0.00026172876823693514, 0.00023195006348248332, 0.00018191184588104087,
+ ];
+ 
+ /// The Buhlmann coefficients a, in bar.
+--- a/ndl/proofs/Table.antt
++++ b/ndl/proofs/Table.antt
+@@ -355,15 +355,15 @@
+     }
+ 
+ -- Compartment 14: half-time 23400 s
+-pub entry-13 : Entry 23400 (2610 // 10000) (10000 // 9544) (float_of_bits binary64 4554099048888995966)
++pub entry-13 : Entry 23400 (2610 // 10000) (10000 // 9544) (float_of_bits binary64 4553463667248594944)
+     (float_of_bits binary64 4598373377928880718) (float_of_bits binary64 4607397594976681380)
+ unfolding follows
+ entry-13 =
+     let halves = ten_halvings 23400
+       (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+-    let q = bracket 23400 79204697281513767064177737728 79204697281513837432921915392 (kept 23400) (whole S) refl
++    let q = bracket 23400 79207426224879768285992714240 79207426224879838654736891904 (kept 23400) (whole S) refl
+       (kept_nonneg 23400) halves omega omega omega in
+-    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4554099048888995966) (rat (2731712622397503 // 9223372036854775808)) =
++    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4553463667248594944) (rat (2248233 // 8589934592)) =
+       check (literal binary64 _) (linear tt (reify atom)) in
+     let a : Near (whole 2) (bit 51) (float_of_bits binary64 4598373377928880718) (rat (2610 // 10000)) =
+       check (literal binary64 _) (linear tt (reify atom)) in
+@@ -444,7 +444,7 @@
+     float_of_bits binary64 4558835462089215913,
+     float_of_bits binary64 4557550002241212673,
+     float_of_bits binary64 4555621354476195388,
+-    float_of_bits binary64 4554099048888995966,
++    float_of_bits binary64 4553463667248594944,
+     float_of_bits binary64 4552689470934714571,
+     float_of_bits binary64 4550843386546717776 ]
+ 

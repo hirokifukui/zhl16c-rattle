@@ -1,0 +1,25 @@
+from Rattle.ndl.specs use Answer
+from RattleGenerated.Prelude use List, None, Some, ℕ, ◌/◌, ◌≡◌, ◌⊎◌
+from RattleIeee.Bits use of_bits
+from RattleIeee.Float use Float, binary64
+from native.List use replicate
+
+abbrev pub surface : Float
+surface = of_bits binary64 4604939036214035715
+
+abbrev pub inspired : Float
+inspired = of_bits binary64 4612075432302267656
+
+abbrev pub factor : Float
+factor = of_bits binary64 4605831338911806259
+
+abbrev pub sea_level : Float
+sea_level = of_bits binary64 4607242091495080067
+
+-- The status is a number of 10 s steps, in minutes, that the model of `ndl` allows for this dive,
+-- or 255 for `None`: a limit is already passed, or within 2^-18 bar.
+abbrev pub Minutes : ℕ → Type 0
+Minutes status =
+    ((m : ℕ) × (status ≡ m / 6)
+      × Answer (replicate 16 surface) inspired factor sea_level 1500 (Some m))
+    ⊎ ((status ≡ 255) × Answer (replicate 16 surface) inspired factor sea_level 1500 None)

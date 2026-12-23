@@ -1,0 +1,37 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+use Prim.Native.Nat as Nat
+from Rattle.dive18.crate.needs use main-ndl-requires-goal
+from Rattle.dive18.specs use factor, inspired, sea_level, surface
+from Rattle.lemmas.specs.Estimate use check, literal
+from Rattle.lemmas.specs.Near use Near
+from Rattle.lemmas.specs.Prelude use atom, follows, linear, rat, whole, ℕ, ℝ, ℝ_field, ◌//◌, ◌≡◌
+from Rattle.lemmas.specs.Reals use bit
+from Rattle.ndl.specs use Within
+from RattleGenerated.Prelude use List, Some
+from RattleIeee.Float use Float, binary64
+from native.List use elements, get_elem?, replicate
+
+every : (i : ℕ) (x p : Float) → i Nat.< 16 → get_elem? (replicate 16 x) i ≡ Some p → x ≡ p
+unfolding replicate
+every i x p below is = grind (elements)
+
+pub main-ndl-requires {𝓁} : main-ndl-requires-goal {𝓁}
+unfolding follows
+main-ndl-requires known =
+    let p : Near (whole 7) (bit 40) surface (rat (7509345 // 10000000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let pi : Near (whole 7) (bit 40) inspired (rat (21729345 // 10000000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let g : Near (whole 1) (bit 40) factor (rat (85 // 100)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let ps : Near (whole 2) (bit 40) sea_level (rat (101325 // 100000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let hp : Within 7 surface =
+      ((p.0, (linear p.1 (reify atom), linear tt (reify atom))), linear p.1 (reify atom)) in
+    (((λ i below x is. rw (← every i surface x below is) hp),
+      ((pi.0, (linear pi.1 (reify atom), linear tt (reify atom))), linear pi.1 (reify atom)),
+      ((g.0, (linear g.1 (reify atom), linear tt (reify atom))), linear g.1 (reify atom)),
+      ((ps.0, (linear ps.1 (reify atom), linear tt (reify atom))), linear ps.1 (reify atom))),
+     omega)

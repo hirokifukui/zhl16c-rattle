@@ -1,0 +1,27 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //deco/ndl:ndl (0 packages loaded, 0 targets configured)
+Analyzing: target //deco/ndl:ndl (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //deco/ndl:ndl (0 packages loaded, 0 targets configured).
+[7 / 9] Checking the theorem of //deco/ndl:ndl; 1s processwrapper-sandbox
+ERROR: RATTLE/rattle/deco/ndl/BUILD.bazel:3:15: Checking the theorem of //deco/ndl:ndl failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //deco/ndl:ndl) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name ndl --output bazel-out/k8-fastbuild/bin/deco/ndl/ndl.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 127 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: write it, `⦃test = …⦄`, or `⦃test = _⦄` if the types say what it is; or name an instance on a `use` line
+   --> deco/ndl/proofs/Ostc4.antt:146:5
+    |
+146 |     linear (k.1 & q) (reify atom)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `⦃test⦄` of `linear`, of type `NotByTheseFacts`, is left out, and no instance in scope fits
+      long terms are shown computed here, as a hole's goal is
+      (to paste this, add: from reals.Solver.Poly use NotByTheseFacts)
+
+found 1 error
+INFO: Found 1 target...
+Target //deco/ndl:ndl failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.171s, Critical Path: 3.00s
+INFO: 8 processes: 2 internal, 6 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

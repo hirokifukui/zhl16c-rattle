@@ -1,0 +1,64 @@
+use Prim.Native.Nat as Nat
+from Prim.Native.Nat use suc, ℕ
+from Rattle.lemmas.specs.Prelude use
+    ap, atom, follows, linear, of_≡, rat, sym, whole, whole-mul, whole-suc, whole_mono, whole_nonneg, ℝ, ℝ_field,
+    ≤_of_not-≤, ≤_stable, 𝟘, 𝟙, ◌&◌, ◌*◌, ◌+◌, ◌-◌, ◌//◌, ◌∙◌, ◌≡◌, ◌≤◌, ◌≺◌, ◌✕◌
+from reals.Analysis.Power use pow, pow-pos, pow-pow, pow-whole
+from reals.Field.CompleteField use ◌^◌
+from reals.Field.FieldLaws use ≤_antisymm, ≤_of_<
+from reals.Field.Size use ½, ½-pos
+from Rattle.ndl.crate.proofs.Decay use S, down, down_bound, positive, up, up_bound
+from Rattle.ndl.specs use kept
+
+mod _ where
+  unfolding follows
+
+  half_ten : ½ {R = ℝ} ^ 10 * whole 1024 ≡ 𝟙
+  half_ten = ≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))
+
+-- n steps make ten halvings.
+pub ten_halvings : (n : ℕ)
+    → rat {R = ℝ} (10 // n) * whole n ≡ whole 10
+    → kept n ^ n * whole 1024 ≡ 𝟙
+unfolding kept
+ten_halvings n is =
+    let positive = pow-pos ½ (½-pos ℝ) (rat (10 // n)) in
+    ap (λ t. t * whole 1024)
+      (sym (pow-whole _ positive n) ∙ (pow-pow ½ (½-pos ℝ) _ (whole n) positive
+        ∙ (ap (pow ½ (½-pos ℝ)) is ∙ pow-whole ½ (½-pos ℝ) 10)))
+      ∙ half_ten
+
+mod _ where
+  unfolding follows
+
+  whole_apart : (m n : ℕ) → m Nat.< n → whole {R = ℝ} n ≤ whole m → ⊥
+  whole_apart m n below h =
+      let apart : 𝟘 {R = ℝ} ≺ 𝟙 = linear tt (reify atom) in
+      apart (linear (whole_mono ℝ (suc m) n below & of_≡ (whole-suc {R = ℝ} m) & h) (reify atom))
+
+  -- Two comparisons of whole numbers bracket the share kept, in units of 2 ^ -96.
+  pub bracket : (n l h : ℕ) (q s : ℝ)
+      → s ≡ whole S
+      → 𝟘 ≤ q
+      → q ^ n * whole 1024 ≡ 𝟙
+      → n Nat.< 2 Nat.^ 16
+      → up 16 l n Nat.* 1024 Nat.< S
+      → S Nat.< down 16 h n Nat.* 1024
+      → (whole l ≤ s * q) × (s * q ≤ whole h)
+  bracket n l h q s is nonneg halves small under over =
+      let pos : 𝟘 ≺ s = rw is positive in
+      let unit : s * (q ^ n * whole 1024) ≡ s * 𝟙 = ap (λ t. s * t) halves in
+      (≤_stable _ _ λ no.
+         let most = up_bound 16 l n q s pos is (nonneg, ≤_of_not-≤ _ _ no) small in
+         whole_apart (up 16 l n Nat.* 1024) S under
+           (linear (most & of_≡ unit & of_≡ (whole-mul {R = ℝ} (up 16 l n) 1024) & of_≡ (sym is))
+             (reify atom)),
+       ≤_stable _ _ λ no.
+         let least = down_bound 16 h n q s pos is (nonneg, ≤_of_not-≤ _ _ no) small in
+         whole_apart S (down 16 h n Nat.* 1024) over
+           (linear (least & of_≡ unit & of_≡ (whole-mul {R = ℝ} (down 16 h n) 1024) & of_≡ is)
+             (reify atom)))
+
+pub kept_nonneg : (n : ℕ) → 𝟘 ≤ kept n
+unfolding kept
+kept_nonneg n = ≤_of_< _ _ (pow-pos ½ (½-pos ℝ) (rat (10 // n)))

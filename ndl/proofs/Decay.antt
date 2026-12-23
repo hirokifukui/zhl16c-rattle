@@ -1,0 +1,144 @@
+use Prim.Native.Nat as Nat
+from Prim.Native.Nat use suc, zero, ℕ
+from RattleGenerated.Prelude use Bool, cond, eqb, false, true
+from Rattle.lemmas.specs.Prelude use
+    ap, atom, follows, inl, inr, linear, of_≡, refl, whole, whole-add, whole-mul, whole-suc,
+    whole_mono, whole_nonneg, ℝ, ℝ_field, ≤_of_not-≤, ≤_stable, 𝟘, 𝟙, ◌&◌, ◌*◌, ◌+◌, ◌∙◌, ◌≡◌,
+    ◌≤◌, ◌≺◌, ◌⊎◌, ◌✕◌, sym
+from reals.Field.CompleteField use ◌^◌
+from reals.Field.FieldLaws use ≤_antisymm
+from reals.Field.Size use ^-add, ^_nonneg, mul_cancel
+
+-- Fixed-point numbers count units of 2 ^ -96.
+abbrev pub S : ℕ
+S = 2 Nat.^ 96
+
+-- The n-th power of u, by squaring, with each product rounded up or down. The fuel bounds log n.
+abbrev pub mul_up : ℕ → ℕ → ℕ
+mul_up a b = (a Nat.* b) Nat./ S Nat.+ 1
+
+abbrev pub mul_down : ℕ → ℕ → ℕ
+mul_down a b = (a Nat.* b) Nat./ S
+
+abbrev pub odd : ℕ → Bool
+odd n = eqb (n Nat.% 2) 1
+
+abbrev pub up : ℕ → ℕ → ℕ → ℕ
+up zero u n = S
+up (suc f) u n =
+    let a = up f u (n Nat./ 2) in cond (odd n) (mul_up (mul_up a a) u) (mul_up a a)
+
+abbrev pub down : ℕ → ℕ → ℕ → ℕ
+down zero u n = S
+down (suc f) u n =
+    let a = down f u (n Nat./ 2) in cond (odd n) (mul_down (mul_down a a) u) (mul_down a a)
+
+
+-- The half of a number, and its last bit.
+halved : (n : ℕ)
+    → ((odd n ≡ true) × (n ≡ suc (n Nat./ 2 Nat.+ n Nat./ 2)))
+      ⊎ ((odd n ≡ false) × (n ≡ n Nat./ 2 Nat.+ n Nat./ 2))
+halved n = grind
+
+mod _ where
+  unfolding follows
+
+  pub positive : 𝟘 {R = ℝ} ≺ whole S
+  positive h =
+      let one : 𝟘 {R = ℝ} ≺ 𝟙 = linear tt (reify atom) in
+      let more : whole {R = ℝ} 1 ≤ whole S = whole_mono ℝ 1 S omega in
+      one (linear (h & more & of_≡ (whole-suc {R = ℝ} 0)) (reify atom))
+
+  -- With s = 2 ^ 96, products of fixed-point bounds, from above and from below.
+  times_up : (a b m : ℕ) (s x z : ℝ)
+      → 𝟘 ≺ s → s ≡ whole S
+      → (𝟘 ≤ x) × (s * x ≤ whole a)
+      → (𝟘 ≤ z) × (s * z ≤ whole b)
+      → a Nat.* b Nat.≤ m Nat.* S
+      → s * (x * z) ≤ whole m
+  times_up a b m s x z pos is hx hz room =
+      let nonneg : 𝟘 ≤ s = rw is (whole_nonneg ℝ S) in
+      let ab : whole {R = ℝ} a * whole b ≤ whole m * s =
+        rw (is, ← whole-mul a b, ← whole-mul m S) (whole_mono ℝ _ _ room) in
+      mul_cancel s _ _ pos
+        (linear (ab & hx.1 ✕ whole_nonneg ℝ b & hz.1 ✕ (nonneg ✕ hx.0)) (reify atom))
+
+  times_down : (a b m : ℕ) (s x z : ℝ)
+      → 𝟘 ≺ s → s ≡ whole S
+      → (𝟘 ≤ x) × (whole a ≤ s * x)
+      → (𝟘 ≤ z) × (whole b ≤ s * z)
+      → m Nat.* S Nat.≤ a Nat.* b
+      → whole m ≤ s * (x * z)
+  times_down a b m s x z pos is hx hz room =
+      let nonneg : 𝟘 ≤ s = rw is (whole_nonneg ℝ S) in
+      let ab : whole m * s ≤ whole {R = ℝ} a * whole b =
+        rw (is, ← whole-mul a b, ← whole-mul m S) (whole_mono ℝ _ _ room) in
+      mul_cancel s _ _ pos
+        (linear (ab & hx.1 ✕ whole_nonneg ℝ b & hz.1 ✕ (nonneg ✕ hx.0)) (reify atom))
+
+room_up : (a b : ℕ) → a Nat.* b Nat.≤ mul_up a b Nat.* S
+room_up a b = omega
+
+room_down : (a b : ℕ) → mul_down a b Nat.* S Nat.≤ a Nat.* b
+room_down a b = omega
+
+power_even : (y : ℝ) (n k : ℕ) → n ≡ k Nat.+ k → y ^ n ≡ y ^ k * y ^ k
+power_even y n k is = ap (λ m. y ^ m) is ∙ ^-add y k k
+
+mod _ where
+  unfolding follows
+
+  ring_comm : (x y : ℝ) → x * y ≡ y * x
+  ring_comm x y = ≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))
+
+  power_odd : (y : ℝ) (n k : ℕ) → n ≡ suc (k Nat.+ k) → y ^ n ≡ (y ^ k * y ^ k) * y
+  power_odd y n k is =
+      ap (λ m. y ^ m) is ∙ (ap (λ t. y * t) (^-add y k k) ∙ ring_comm y (y ^ k * y ^ k))
+
+  pub up_bound : (f u n : ℕ) (y s : ℝ)
+      → 𝟘 ≺ s → s ≡ whole S
+      → (𝟘 ≤ y) × (s * y ≤ whole u)
+      → n Nat.< 2 Nat.^ f
+      → s * y ^ n ≤ whole (up f u n)
+  up_bound zero u n y s pos is h small =
+      let none : n ≡ 0 = omega in
+      rw (none, is) (linear tt (reify atom))
+  up_bound (suc f) u n y s pos is h small =
+      let k = n Nat./ 2 in
+      let a = up f u k in
+      let nonneg = ^_nonneg y k h.0 in
+      let less : k Nat.< 2 Nat.^ f = omega in
+      let root = up_bound f u k y s pos is h less in
+      let square = times_up a a (mul_up a a) s (y ^ k) (y ^ k) pos is (nonneg, root) (nonneg, root)
+        (room_up a a) in
+      elim (halved n) [
+        | inl one ↦
+          let more = times_up (mul_up a a) u (mul_up (mul_up a a) u) s (y ^ k * y ^ k) y pos is
+            (linear (nonneg ✕ nonneg) (reify atom), square) h (room_up _ _) in
+          rw (one.0, power_odd y n k one.1) more
+        | inr one ↦ rw (one.0, power_even y n k one.1) square
+      ]
+
+  pub down_bound : (f u n : ℕ) (y s : ℝ)
+      → 𝟘 ≺ s → s ≡ whole S
+      → (𝟘 ≤ y) × (whole u ≤ s * y)
+      → n Nat.< 2 Nat.^ f
+      → whole (down f u n) ≤ s * y ^ n
+  down_bound zero u n y s pos is h small =
+      let none : n ≡ 0 = omega in
+      rw (none, is) (linear tt (reify atom))
+  down_bound (suc f) u n y s pos is h small =
+      let k = n Nat./ 2 in
+      let a = down f u k in
+      let nonneg = ^_nonneg y k h.0 in
+      let less : k Nat.< 2 Nat.^ f = omega in
+      let root = down_bound f u k y s pos is h less in
+      let square = times_down a a (mul_down a a) s (y ^ k) (y ^ k) pos is (nonneg, root)
+        (nonneg, root) (room_down a a) in
+      elim (halved n) [
+        | inl one ↦
+          let more = times_down (mul_down a a) u (mul_down (mul_down a a) u) s (y ^ k * y ^ k) y pos
+            is (linear (nonneg ✕ nonneg) (reify atom), square) h (room_down _ _) in
+          rw (one.0, power_odd y n k one.1) more
+        | inr one ↦ rw (one.0, power_even y n k one.1) square
+      ]

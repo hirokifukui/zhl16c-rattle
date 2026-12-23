@@ -1,0 +1,11 @@
+--- a/ndl/src/lib.rt
++++ b/ndl/src/lib.rt
+@@ -72,7 +72,7 @@
+     ensures { specs.Answer p0.now pi g ps max result }
+ {
+     let mut best = max;
+-    for i in 0..16 {
++    for i in 0..15 {
+         let start = p0[i];
+         let rate = RATE[i];
+         let limit = limit_of(A[i], C[i], g, ps);

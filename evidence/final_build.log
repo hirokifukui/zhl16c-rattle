@@ -1,0 +1,58 @@
+2026-12-23T16:38:23+09:00
+sources: 36c9c2bbc3987bd18c341cf303c084ccbdf1a72be33613e95441f8d8cbed37ee  sources.sha256
+sources before the build are those of sources.sha256
+$ bazel clean
+$ bazel build --jobs=9 --local_resources=cpu=9 //deco/ndl //deco/dive18
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Analyzing: 2 targets (7 packages loaded, 6 targets configured)
+Analyzing: 2 targets (7 packages loaded, 6 targets configured)
+
+INFO: Analyzed 2 targets (177 packages loaded, 8192 targets configured).
+[5 / 97] Executing genrule //:bootstrapped; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[17 / 97] Checking the logic of //bazel:checked_logic; 0s processwrapper-sandbox ... (7 actions, 3 running)
+[22 / 97] Checking the logic of //bazel:checked_logic; 2s processwrapper-sandbox ... (9 actions, 2 running)
+[36 / 97] Checking the logic of //bazel:checked_logic; 3s processwrapper-sandbox ... (8 actions, 1 running)
+[36 / 97] Checking the logic of //bazel:checked_logic; 9s processwrapper-sandbox ... (8 actions, 2 running)
+[49 / 97] Checking the logic of //bazel:checked_linux_logic; 1s processwrapper-sandbox ... (4 actions, 3 running)
+[51 / 97] Checking the logic of //bazel:checked_linux_logic; 2s processwrapper-sandbox ... (3 actions, 2 running)
+[52 / 97] Checking the contracts of //library/core:core; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[52 / 97] Checking the contracts of //library/core:core; 13s processwrapper-sandbox ... (2 actions, 1 running)
+[52 / 97] Checking the contracts of //library/core:core; 22s processwrapper-sandbox ... (2 actions running)
+[57 / 97] Checking the contracts of //library/os:os; 1s processwrapper-sandbox ... (5 actions, 3 running)
+[58 / 97] Checking the theorem of //library/core:core; 1s processwrapper-sandbox ... (7 actions, 2 running)
+[58 / 97] Checking the theorem of //library/core:core; 5s processwrapper-sandbox ... (7 actions, 3 running)
+[59 / 97] Checking the theorem of //library/core:core; 6s processwrapper-sandbox ... (7 actions, 2 running)
+[60 / 97] Checking the theorem of //library/core:core; 7s processwrapper-sandbox ... (9 actions, 2 running)
+[61 / 97] Checking the theorem of //library/core:core; 9s processwrapper-sandbox ... (9 actions, 1 running)
+[61 / 97] Checking the theorem of //library/core:core; 10s processwrapper-sandbox ... (9 actions, 1 running)
+[61 / 97] Checking the theorem of //library/core:core; 21s processwrapper-sandbox ... (9 actions, 1 running)
+[61 / 97] Checking the theorem of //library/core:core; 51s processwrapper-sandbox ... (9 actions, 1 running)
+[61 / 97] Checking the theorem of //library/core:core; 92s processwrapper-sandbox ... (9 actions, 4 running)
+[67 / 97] Checking the theorem of //library/os:os; 1s processwrapper-sandbox ... (8 actions, 4 running)
+[67 / 97] Checking the theorem of //library/os:os; 3s processwrapper-sandbox ... (8 actions, 6 running)
+[69 / 97] Checking the theorem of //library/alloc:alloc; 4s processwrapper-sandbox ... (7 actions, 5 running)
+[70 / 97] Checking the theorem of //library/alloc:alloc; 5s processwrapper-sandbox ... (6 actions, 4 running)
+[71 / 97] Checking the theorem of //library/alloc:alloc; 7s processwrapper-sandbox ... (5 actions, 3 running)
+[71 / 97] Checking the theorem of //library/alloc:alloc; 9s processwrapper-sandbox ... (5 actions, 4 running)
+[74 / 97] Checking the contracts of //library/std:std; 10s processwrapper-sandbox ... (4 actions, 3 running)
+[75 / 97] Checking the contracts of //library/std:std; 12s processwrapper-sandbox ... (3 actions, 2 running)
+[76 / 97] Checking the contracts of //library/std:std; 16s processwrapper-sandbox ... (2 actions, 1 running)
+[76 / 97] Checking the contracts of //library/std:std; 20s processwrapper-sandbox ... (2 actions running)
+[80 / 97] Checking the theorem of //library/std:std; 1s processwrapper-sandbox ... (4 actions, 2 running)
+[82 / 97] Checking the theorem of //library/std:std; 2s processwrapper-sandbox ... (8 actions, 1 running)
+[82 / 97] Checking the theorem of //library/std:std; 13s processwrapper-sandbox ... (8 actions, 1 running)
+[82 / 97] Checking the theorem of //library/std:std; 43s processwrapper-sandbox ... (8 actions, 1 running)
+[82 / 97] Checking the theorem of //library/std:std; 75s processwrapper-sandbox ... (8 actions, 3 running)
+[86 / 97] Checking the theorem of //examples/ray_tracer/optics:optics; 1s processwrapper-sandbox ... (6 actions, 5 running)
+[92 / 97] Checking the typing of //library/std:std; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[93 / 97] Checking the typing of //library/std:std; 2s processwrapper-sandbox ... (2 actions running)
+[96 / 97] Checking the typing of //library/std:std; 3s processwrapper-sandbox
+INFO: Found 2 targets...
+INFO: Elapsed time: 232.282s, Critical Path: 230.59s
+INFO: 97 processes: 12 internal, 85 processwrapper-sandbox.
+INFO: Build completed successfully, 97 total actions
+final rc=0
+sources after the build are those of sources.sha256
+2026-12-23T16:42:16+09:00

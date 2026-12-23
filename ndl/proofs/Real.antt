@@ -1,0 +1,27 @@
+from Rattle.lemmas.specs.Prelude use
+    atom, follows, linear, whole, ℝ, ℝ_field, 𝟘, 𝟙, ◌&◌, ◌*◌, ◌+◌, ◌-◌, ◌≤±◌, ◌≤◌, ◌✕◌
+from Rattle.lemmas.specs.Reals use bit, ◌✕±◌
+from Rattle.ndl.specs use haldane
+
+mod _ where
+  unfolding follows
+
+  -- One exact step moves an error of e by at most e, and the rounding adds at most 2^-46.
+  pub carry : (x p pi k e r : ℝ)
+      → (𝟘 ≤ k) × (k ≤ 𝟙)
+      → p - x ≤± e
+      → r - haldane p pi k ≤± bit 46
+      → r - haldane x pi k ≤± e + bit 46
+  carry x p pi k e r rate close step =
+      let shrink : 𝟙 - k ≤± 𝟙 = linear rate (reify atom) in
+      let moved = shrink ✕± close in
+      linear (moved & step) (reify atom)
+
+  -- One exact step keeps the loading in [0, 7].
+  pub stays : (x pi k : ℝ)
+      → (𝟘 ≤ x) × (x ≤ whole 7)
+      → (𝟘 ≤ pi) × (pi ≤ whole 7)
+      → (𝟘 ≤ k) × (k ≤ 𝟙)
+      → (𝟘 ≤ haldane x pi k) × (haldane x pi k ≤ whole 7)
+  stays x pi k bx bpi rate =
+      linear (rate ✕ bx & rate ✕ bpi) (reify atom)

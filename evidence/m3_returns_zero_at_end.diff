@@ -1,0 +1,9 @@
+--- a/ndl/src/lib.rt
++++ b/ndl/src/lib.rt
+@@ -81,5 +81,5 @@
+         }
+         best = count(start, pi, rate, limit, best);
+     }
+-    Some(best)
++    Some(0)
+ }

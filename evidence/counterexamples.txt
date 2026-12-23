@@ -1,0 +1,15 @@
+m1: tissues 0.7509345 bar, compartment 14 at 1.2 bar; pi 1.35, g 0.85, ps 1.01325, max 100000
+    correct code: 2396 (holds);  faulty: 2712 (BROKEN: compartment 14 is 0.0066 bar over the limit at step 2712)
+m2: tissues 0.7509345 bar, compartment 5 at 1.2 bar; pi 1.8, g 0.85, ps 1.01325, max 100000
+    correct code: 533 (holds);  faulty: 485 (BROKEN: too short, no compartment reaches the limit at step 486)
+m3: tissues 0.7509345 bar; pi 2.1729345, g 0.85, ps 1.01325, max 1500
+    correct code: 261 (holds);  faulty: 0 (BROKEN: too short, no compartment reaches the limit at step 1)
+m4: tissues 0.7509345 bar, compartment 16 at 1.4 bar; pi 0.7509345, g 0.85, ps 1.01325, max 100000
+    correct code: None (holds);  faulty: 100000 (BROKEN: compartment 16 is 0.16 bar over the limit at step 0)
+m5: tissues 0.7509345 bar; pi 2.1729345, g 0.85, ps 1.01325, max 1500
+    correct code: 261 (holds);  faulty: 262 (BROKEN: compartment 4 is 0.0006 bar over the limit at step 262)
+m6: tissues 0.7509345 bar, compartment 16 at 1.4 bar; pi 0.7509345, g 0.85, ps 1.01325, max 100000
+    correct code: None (holds);  faulty: 0 (BROKEN: compartment 16 is 0.16 bar over the limit at step 0)
+m7: tissues 0.7509345 bar; pi 2.1729345, g 0.85, ps 1.01325, max 1500
+    correct code: 261 (holds);  faulty: 1500 (BROKEN: compartment 3 is 0.096 bar over the limit at step 1500)
+dive18: 261 steps; answers allowed by the contract: [261] None: BROKEN: None, but the limit is not reached

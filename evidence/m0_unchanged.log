@@ -1,0 +1,80 @@
+Starting local Bazel server (9.3.1) and connecting to it...
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Analyzing: target //deco/ndl:ndl (6 packages loaded, 6 targets configured)
+Analyzing: target //deco/ndl:ndl (6 packages loaded, 6 targets configured)
+
+Analyzing: target //deco/ndl:ndl (176 packages loaded, 8177 targets configured)
+
+INFO: Analyzed target //deco/ndl:ndl (176 packages loaded, 8187 targets configured).
+[69 / 86] checking cached actions
+[80 / 86] [Prepa] Checking the theorem of //deco/ndl:ndl
+[84 / 86] Checking the theorem of //deco/ndl:ndl; 1s processwrapper-sandbox
+INFO: Found 1 target...
+Target //deco/ndl:ndl up-to-date:
+  bazel-bin/library/core/core.rtb
+  bazel-bin/library/os/os.rtb
+  bazel-bin/library/access/access.rtb
+  bazel-bin/library/global/global.rtb
+  bazel-bin/library/alloc/alloc.rtb
+  bazel-bin/library/heap/heap.rtb
+  bazel-bin/library/std/std.rtb
+  bazel-bin/examples/ray_tracer/optics/optics.rtb
+  bazel-bin/examples/ray_tracer/lemmas/lemmas.rtb
+  bazel-bin/deco/ndl/ndl.rtb
+  bazel-bin/library/core/core.rts
+  bazel-bin/library/os/os.rts
+  bazel-bin/library/access/access.rts
+  bazel-bin/library/global/global.rts
+  bazel-bin/library/alloc/alloc.rts
+  bazel-bin/library/heap/heap.rts
+  bazel-bin/library/std/std.rts
+  bazel-bin/examples/ray_tracer/optics/optics.rts
+  bazel-bin/examples/ray_tracer/lemmas/lemmas.rts
+  bazel-bin/deco/ndl/ndl.rts
+  bazel-bin/library/core/core.rtg
+  bazel-bin/library/os/os.rtg
+  bazel-bin/library/access/access.rtg
+  bazel-bin/library/global/global.rtg
+  bazel-bin/library/alloc/alloc.rtg
+  bazel-bin/library/heap/heap.rtg
+  bazel-bin/library/std/std.rtg
+  bazel-bin/examples/ray_tracer/optics/optics.rtg
+  bazel-bin/examples/ray_tracer/lemmas/lemmas.rtg
+  bazel-bin/deco/ndl/ndl.rtg
+  bazel-bin/library/core/core.rto
+  bazel-bin/library/os/os.rto
+  bazel-bin/library/access/access.rto
+  bazel-bin/library/global/global.rto
+  bazel-bin/library/alloc/alloc.rto
+  bazel-bin/library/heap/heap.rto
+  bazel-bin/library/std/std.rto
+  bazel-bin/examples/ray_tracer/optics/optics.rto
+  bazel-bin/examples/ray_tracer/lemmas/lemmas.rto
+  bazel-bin/deco/ndl/ndl.rto
+  bazel-bin/deco/ndl/ndl.rti
+  bazel-bin/deco/ndl/ndl.rtc
+  bazel-bin/library/core/core.tests.theorem
+  bazel-bin/library/core/core.typing
+  bazel-bin/library/os/os.tests.theorem
+  bazel-bin/library/os/os.typing
+  bazel-bin/library/access/access.tests.theorem
+  bazel-bin/library/access/access.typing
+  bazel-bin/library/global/global.tests.theorem
+  bazel-bin/library/global/global.typing
+  bazel-bin/library/alloc/alloc.tests.theorem
+  bazel-bin/library/alloc/alloc.typing
+  bazel-bin/library/heap/heap.tests.theorem
+  bazel-bin/library/heap/heap.typing
+  bazel-bin/library/std/std.tests.theorem
+  bazel-bin/library/std/std.typing
+  bazel-bin/examples/ray_tracer/optics/optics.tests.theorem
+  bazel-bin/examples/ray_tracer/optics/optics.typing
+  bazel-bin/examples/ray_tracer/lemmas/lemmas.tests.theorem
+  bazel-bin/examples/ray_tracer/lemmas/lemmas.typing
+  bazel-bin/deco/ndl/ndl.tests.theorem
+  bazel-bin/deco/ndl/ndl.typing
+INFO: Elapsed time: 9.510s, Critical Path: 5.48s
+INFO: 7 processes: 79 action cache hit, 1 internal, 6 processwrapper-sandbox.
+INFO: Build completed successfully, 7 total actions

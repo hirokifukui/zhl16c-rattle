@@ -1,0 +1,20 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.ndl.crate.given use count-given, ndl-given
+from Rattle.ndl.specs use Inv, Reached, Safe
+from Prim.Native.Nat use suc
+from RattleGenerated.Prelude use ◌-◌, ◌<◌, ◌≤◌
+
+abbrev pub count {𝓁} : count-given {𝓁, _}
+count = record {
+  loop-n = λ now. Inv now.args.p0 now.args.pi now.args.k now.args.limit now.n now.p × (now.n ≤ now.args.max);
+  loop-n-measure = λ now. now.max - now.n;
+}
+
+abbrev pub ndl {𝓁} : ndl-given {𝓁, _}
+ndl = record {
+  loop-i = λ now. (now.best ≤ now.args.max)
+    × Safe now.args.p0.now now.args.pi now.args.g now.args.ps now.i now.best
+    × (now.best < now.args.max → Reached now.args.p0.now now.args.pi now.args.g now.args.ps now.i (suc now.best));
+}

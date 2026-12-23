@@ -1,0 +1,14 @@
+m0_unchanged rc=0
+m1_ostc4_rate14 rc=1
+m2_ostc4_rate5 rc=1
+m3_returns_zero_at_end rc=1
+m4_skips_compartment_16 rc=1
+m5_counts_before_test rc=1
+m6_ignores_present_state rc=1
+m7_max_not_least rc=1
+m8_claims_ostc4_rate14_agrees rc=1
+counterexamples rc=0
+generators reproduce Table.antt and Ostc4.antt rc=0
+final rc=0
+dive18 exit status = 43
+DONE

@@ -1,0 +1,56 @@
+use Prim.Native.Nat as Nat
+from Prim.Native.Nat use suc, zero, ℕ
+from Rattle.lemmas.specs.Prelude use
+    atom, follows, linear, of_≡, rat, whole, whole-suc, whole_nonneg, ℚ, ℝ, ℝ_field, 𝟘, 𝟙, ◌&◌, ◌*◌, ◌+◌,
+    ◌-◌, ◌≤±◌, ◌≤◌, ◌✕◌
+from Rattle.lemmas.specs.Reals use bit, ◌✕±◌
+from Rattle.ndl.crate.proofs.Real use stays
+from Rattle.ndl.specs use haldane, mvalue, traj
+
+mod _ where
+  unfolding follows
+
+  pub traj_stays : (x pi k : ℝ)
+      → (𝟘 ≤ x) × (x ≤ whole 7)
+      → (𝟘 ≤ pi) × (pi ≤ whole 7)
+      → (𝟘 ≤ k) × (k ≤ 𝟙)
+      → (n : ℕ) → (𝟘 ≤ traj x pi k n) × (traj x pi k n ≤ whole 7)
+  traj_stays x pi k bx bpi rate zero = bx
+  traj_stays x pi k bx bpi rate (suc n) = stays _ pi k (traj_stays x pi k bx bpi rate n) bpi rate
+
+  -- A small error in the rate moves the loading by at most as much at every step.
+  one_moves : (u v pi k r e : ℝ)
+      → (𝟘 ≤ v) × (v ≤ whole 7)
+      → (𝟘 ≤ pi) × (pi ≤ whole 7)
+      → (𝟘 ≤ k) × (k ≤ 𝟙)
+      → k - r ≤± bit 50
+      → u - v ≤± e
+      → haldane u pi k - haldane v pi r ≤± e + bit 47
+  one_moves u v pi k r e bv bpi rate close gap =
+      let shrink : 𝟙 - k ≤± 𝟙 = linear rate (reify atom) in
+      let reach : pi - v ≤± whole 7 = linear (bv & bpi) (reify atom) in
+      linear (shrink ✕± gap & close ✕± reach) (reify atom)
+
+  pub traj_moves : (x pi k r : ℝ)
+      → (𝟘 ≤ x) × (x ≤ whole 7)
+      → (𝟘 ≤ pi) × (pi ≤ whole 7)
+      → (𝟘 ≤ k) × (k ≤ 𝟙)
+      → (𝟘 ≤ r) × (r ≤ 𝟙)
+      → k - r ≤± bit 50
+      → (n : ℕ) → traj x pi k n - traj x pi r n ≤± whole n * bit 47
+  traj_moves x pi k r bx bpi rate rate' close zero = linear (whole_nonneg ℝ 0) (reify atom)
+  traj_moves x pi k r bx bpi rate rate' close (suc n) =
+      let one = one_moves _ _ pi k r _ (traj_stays x pi r bx bpi rate' n) bpi rate close
+        (traj_moves x pi k r bx bpi rate rate' close n) in
+      linear (one & of_≡ (whole-suc {R = ℝ} n)) (reify atom)
+
+  pub mvalue_moves : (a c a' c' g ps : ℝ)
+      → (𝟘 ≤ g) × (g ≤ 𝟙)
+      → (𝟘 ≤ ps) × (ps ≤ whole 2)
+      → a - a' ≤± bit 50
+      → c - c' ≤± bit 50
+      → mvalue a c g ps - mvalue a' c' g ps ≤± bit 48
+  mvalue_moves a c a' c' g ps bg bps near-a near-c =
+      let small : g ≤± 𝟙 = linear bg (reify atom) in
+      let press : ps ≤± whole 2 = linear bps (reify atom) in
+      linear (near-a ✕± small & press ✕± (small ✕± near-c)) (reify atom)

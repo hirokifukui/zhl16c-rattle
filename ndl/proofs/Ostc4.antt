@@ -1,0 +1,165 @@
+use Prim.Native.Nat as Nat
+from Prim.Native.Nat use ℕ
+from Rattle.lemmas.specs.Estimate use check, literal
+from Rattle.lemmas.specs.Floats use real
+from Rattle.lemmas.specs.Near use Near
+from Rattle.lemmas.specs.Prelude use
+    Float, atom, binary64, follows, linear, rat, refl, whole, ℝ, ℝ_field, 𝟘, 𝟙, ◌&◌, ◌*◌, ◌+◌, ◌-◌, ◌//◌,
+    ◌≤±◌, ◌≤◌, ◌≺◌
+from Rattle.lemmas.specs.Reals use bit
+from Rattle.ndl.crate.proofs.Decay use S
+from Rattle.ndl.crate.proofs.Rates use bracket, kept_nonneg, ten_halvings
+from Rattle.ndl.specs use kept
+from RattleIeee.Bits use of_bits
+from RattleIeee.Float use binary32
+from reals.Field.FieldLaws use ≤_antisymm
+
+-- The binary32 constant with these bits is within e of 1 - 2 ^ (-10 / n).
+abbrev pub Agrees : ℕ → ℕ → ℝ → Type 0
+Agrees n bits e = real (of_bits binary32 bits) - (𝟙 - kept n) ≤± e
+
+pub agrees-1 : Agrees 300 1018895109 (bit 29)
+unfolding follows
+agrees-1 =
+    let q = bracket 300 77418588781541813570646230873 77418588781541883939390408538 (kept 300) (whole S) refl (kept_nonneg 300)
+      (ten_halvings 300 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 1018895109) (rat (12262149 // 536870912)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    linear (k.1 & q) (reify atom)
+
+pub agrees-2 : Agrees 480 1013638375 (bit 29)
+unfolding follows
+agrees-2 =
+    let q = bracket 480 78092284086194357630808950354 78092284086194427999553128019 (kept 480) (whole S) refl (kept_nonneg 480)
+      (ten_halvings 480 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 1013638375) (rat (15394023 // 1073741824)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    linear (k.1 & q) (reify atom)
+
+pub agrees-3 : Agrees 750 1008122118 (bit 29)
+unfolding follows
+agrees-3 =
+    let q = bracket 750 78499312007010323609652740051 78499312007010393978396917716 (kept 750) (whole S) refl (kept_nonneg 750)
+      (ten_halvings 750 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 1008122118) (rat (4938883 // 536870912)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    linear (k.1 & q) (reify atom)
+
+pub agrees-4 : Agrees 1110 1003224071 (bit 29)
+unfolding follows
+agrees-4 =
+    let q = bracket 1110 78734958297932414297414650148 78734958297932484666158827813 (kept 1110) (whole S) refl (kept_nonneg 1110)
+      (ten_halvings 1110 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 1003224071) (rat (13368327 // 2147483648)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    linear (k.1 & q) (reify atom)
+
+pub wrong-5 : ¬ Agrees 1620 999939162 (bit 12)
+unfolding follows
+wrong-5 claim =
+    let q = bracket 1620 78889894248717334631817497662 78889894248717405000561675327 (kept 1620) (whole S) refl (kept_nonneg 1620)
+      (ten_halvings 1620 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 999939162) (rat (5041709 // 1073741824)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let apart : 𝟘 {R = ℝ} ≺ 𝟙 = linear tt (reify atom) in
+    apart (linear (k.1 & q & claim) (reify atom))
+
+pub agrees-6 : Agrees 2298 994402554 (bit 29)
+unfolding follows
+agrees-6 =
+    let q = bracket 2298 78989546161923263145490563576 78989546161923333514234741241 (kept 2298) (whole S) refl (kept_nonneg 2298)
+      (ten_halvings 2298 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 994402554) (rat (6467709 // 2147483648)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    linear (k.1 & q) (reify atom)
+
+pub agrees-7 : Agrees 3258 990595067 (bit 29)
+unfolding follows
+agrees-7 =
+    let q = bracket 3258 79059781911117731085556157187 79059781911117801454300334852 (kept 3258) (whole S) refl (kept_nonneg 3258)
+      (ten_halvings 3258 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 990595067) (rat (9127931 // 4294967296)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    linear (k.1 & q) (reify atom)
+
+pub agrees-8 : Agrees 4620 985956503 (bit 29)
+unfolding follows
+agrees-8 =
+    let q = bracket 4620 79109384155537181232901308852 79109384155537251601645486517 (kept 4620) (whole S) refl (kept_nonneg 4620)
+      (ten_halvings 4620 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 985956503) (rat (12877975 // 8589934592)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    linear (k.1 & q) (reify atom)
+
+pub agrees-9 : Agrees 6540 982177817 (bit 29)
+unfolding follows
+agrees-9 =
+    let q = bracket 6540 79144236389262304698898990277 79144236389262375067643167942 (kept 6540) (whole S) refl (kept_nonneg 6540)
+      (ten_halvings 6540 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 982177817) (rat (9099289 // 8589934592)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    linear (k.1 & q) (reify atom)
+
+pub agrees-10 : Agrees 8760 978278354 (bit 29)
+unfolding follows
+agrees-10 =
+    let q = bracket 8760 79165496924806267008689119535 79165496924806337377433297200 (kept 8760) (whole S) refl (kept_nonneg 8760)
+      (ten_halvings 8760 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 978278354) (rat (6794217 // 8589934592)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    linear (k.1 & q) (reify atom)
+
+pub agrees-11 : Agrees 11220 975299992 (bit 29)
+unfolding follows
+agrees-11 =
+    let q = bracket 11220 79179232195400325107162040398 79179232195400395475906218063 (kept 11220) (whole S) refl (kept_nonneg 11220)
+      (ten_halvings 11220 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 975299992) (rat (1326259 // 2147483648)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    linear (k.1 & q) (reify atom)
+
+pub agrees-12 : Agrees 14340 972905636 (bit 29)
+unfolding follows
+agrees-12 =
+    let q = bracket 14340 79189875549725974739929053543 79189875549726045108673231208 (kept 14340) (whole S) refl (kept_nonneg 14340)
+      (ten_halvings 14340 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 972905636) (rat (4151081 // 8589934592)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    linear (k.1 & q) (reify atom)
+
+pub agrees-13 : Agrees 18300 969313250 (bit 29)
+unfolding follows
+agrees-13 =
+    let q = bracket 18300 79198159028802227470708009654 79198159028802297839452187319 (kept 18300) (whole S) refl (kept_nonneg 18300)
+      (ten_halvings 18300 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 969313250) (rat (6505969 // 17179869184)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    linear (k.1 & q) (reify atom)
+
+pub wrong-14 : ¬ Agrees 23400 965294244 (bit 15)
+unfolding follows
+wrong-14 claim =
+    let q = bracket 23400 79204697281513767062182278657 79204697281513837430926456322 (kept 23400) (whole S) refl (kept_nonneg 23400)
+      (ten_halvings 23400 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 965294244) (rat (2248233 // 8589934592)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let apart : 𝟘 {R = ℝ} ≺ 𝟙 = linear tt (reify atom) in
+    apart (linear (k.1 & q & claim) (reify atom))
+
+pub agrees-15 : Agrees 29880 963852191 (bit 29)
+unfolding follows
+agrees-15 =
+    let q = bracket 29880 79209785536939518291338895361 79209785536939588660083073026 (kept 29880) (whole S) refl (kept_nonneg 29880)
+      (ten_halvings 29880 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 963852191) (rat (15939487 // 68719476736)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    linear (k.1 & q) (reify atom)
+
+pub agrees-16 : Agrees 38100 960413591 (bit 29)
+unfolding follows
+agrees-16 =
+    let q = bracket 38100 79213749972975569494821365000 79213749972975639863565542665 (kept 38100) (whole S) refl (kept_nonneg 38100)
+      (ten_halvings 38100 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+    let k : Near 𝟙 (bit 52) (of_bits binary32 960413591) (rat (12500887 // 68719476736)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    linear (k.1 & q) (reify atom)

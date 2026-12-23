@@ -1,0 +1,36 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //deco/ndl:ndl (0 packages loaded, 0 targets configured)
+Analyzing: target //deco/ndl:ndl (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //deco/ndl:ndl (0 packages loaded, 0 targets configured).
+[7 / 9] Checking the theorem of //deco/ndl:ndl; 1s processwrapper-sandbox
+ERROR: RATTLE/rattle/deco/ndl/BUILD.bazel:3:15: Checking the theorem of //deco/ndl:ndl failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //deco/ndl:ndl) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name ndl --output bazel-out/k8-fastbuild/bin/deco/ndl/ndl.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 127 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `m` = 1, `known.loop-i.best` = 0, `known.count-best.result` = 1, `known.args.max` = 1. It read 23 hypotheses about numbers, 18 of them from the fields of hypotheses that are records. 14 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 13 in reach that it does not read. It could not look into what is stated by `◌≤◌`, which does not unfold here. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+   --> deco/ndl/proofs/Lib.antt:267:50
+    |
+267 |            | inl earlier ↦ inv.1 j earlier row m omega
+    |                                                  ^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; if `RattleTyping.Proofs.Citations.Equal {𝓁} RattleLanguage.Target.PointerSize known.target.pointer_size RattleLanguage.Ta…` is needed, list by its name a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not
+        read the equation, and takes such a lemma as a rule; to give `omega` a list here, put the call in parentheses, `(omega …)`
+      these don't unfold here, and an `unfolding` line may name them: `reals.Field.CompleteField.◌≤◌`
+
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.count-best.result` = 1, `known.loop-i.best` = 0, `known.args.max` = 2. It read 22 hypotheses about numbers, 18 of them from the fields of hypotheses that are records. 12 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 12 in reach that it does not read. It could not look into what is stated by `◌≤◌`, which does not unfold here. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+   --> deco/ndl/proofs/Lib.antt:273:58
+    |
+273 |          let cases : (next Nat.< best) ⊎ (next ≡ best) = omega in
+    |                                                          ^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; if `RattleTyping.Proofs.Citations.Equal {𝓁} RattleLanguage.Target.PointerSize known.target.pointer_size RattleLanguage.Ta…` is needed, list by its name a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not
+        read the equation, and takes such a lemma as a rule
+      these don't unfold here, and an `unfolding` line may name them: `reals.Field.CompleteField.◌≤◌`
+
+found 2 errors
+INFO: Found 1 target...
+Target //deco/ndl:ndl failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.342s, Critical Path: 3.15s
+INFO: 8 processes: 2 internal, 6 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

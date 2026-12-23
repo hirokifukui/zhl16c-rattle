@@ -1,0 +1,21 @@
+--- a/ndl/proofs/Ostc4.antt
++++ b/ndl/proofs/Ostc4.antt
+@@ -136,15 +136,14 @@
+       check (literal binary64 _) (linear tt (reify atom)) in
+     linear (k.1 & q) (reify atom)
+ 
+-pub wrong-14 : ¬ Agrees 23400 965294244 (bit 15)
++pub wrong-14 : Agrees 23400 965294244 (bit 15)
+ unfolding follows
+-wrong-14 claim =
++wrong-14 =
+     let q = bracket 23400 79204697281513767062182278657 79204697281513837430926456322 (kept 23400) (whole S) refl (kept_nonneg 23400)
+       (ten_halvings 23400 (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom)))) omega omega omega in
+     let k : Near 𝟙 (bit 52) (of_bits binary32 965294244) (rat (2248233 // 8589934592)) =
+       check (literal binary64 _) (linear tt (reify atom)) in
+-    let apart : 𝟘 {R = ℝ} ≺ 𝟙 = linear tt (reify atom) in
+-    apart (linear (k.1 & q & claim) (reify atom))
++    linear (k.1 & q) (reify atom)
+ 
+ pub agrees-15 : Agrees 29880 963852191 (bit 29)
+ unfolding follows

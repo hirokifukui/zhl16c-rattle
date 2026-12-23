@@ -1,0 +1,6 @@
+Rattle commit: 3237c1496bb7566637d2bacf51c67d8c984d4e56 (from the archive's header)
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+files of the archive that differ from the tree used (owner aside; none if empty):
+end
+bazel 9.3.1
+Linux x86_64

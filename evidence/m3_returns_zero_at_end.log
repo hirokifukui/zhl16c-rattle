@@ -1,0 +1,60 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //deco/ndl:ndl (0 packages loaded, 0 targets configured)
+Analyzing: target //deco/ndl:ndl (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //deco/ndl:ndl (0 packages loaded, 0 targets configured).
+[7 / 9] Checking the theorem of //deco/ndl:ndl; 1s processwrapper-sandbox
+ERROR: RATTLE/rattle/deco/ndl/BUILD.bazel:3:15: Checking the theorem of //deco/ndl:ndl failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //deco/ndl:ndl) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name ndl --output bazel-out/k8-fastbuild/bin/deco/ndl/ndl.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 127 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `ndl` has goals that its tactic doesn't prove
+  --> deco/ndl/src/lib.rt:70:1
+   |
+70 | pub fn ndl(p0: &[f64; 16], pi: f64, g: f64, ps: f64, max: u32) -> Option<u32>
+   | ^
+    given loop-i : ndl-loop-i → Type κ
+      -- ndl-loop-i is { this-call : ThisCall; args : { p0 : RefValue (List Float); pi : Float; g : Float; ps : Float; max : ℕ; }; p0 : RefValue (List Float); pi : Float; g : Float; ps : Float; max : ℕ; best : ℕ; best-initial : ℕ; i : ℕ; i-initial : ℕ; i-end : ℕ; target : Target; }
+      this-call : ThisCall
+      args : { p0 : RefValue (List Float); pi : Float; g : Float; ps : Float; max : ℕ; }
+      requires : ⟦specs.Dive p0.now pi g ps × max ≤ 1048576⟧ where p0 = args.p0, pi = args.pi, g = args.g, ps = args.ps, max = args.max
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { p0-length : length args.p0.now ≡ 16; p0-items : EachItem Float (λ item. InRange (floats (plain_float binary64)) item) args.p0.now; pi : InRange (floats (plain_float binary64)) args.pi; g : InRange (floats (plain_float binary64)) args.g; ps : InRange (floats (plain_float binary64)) args.ps; max : args.max < (2 ^ 32); }
+      loop-i : { best : ℕ; i : ℕ; is-between : loop-i.i ≤ 16; invariant : ndl.loop-i { this-call = this-call; args = args; p0 = args.p0; pi = args.pi; g = args.g; ps = args.ps; max = args.max; best = loop-i.best; i = loop-i.i; i-end = 16; best-initial = args.max; i-initial = 0; target = target; }; }
+      ranges-loop-i : { best : loop-i.best < (2 ^ 32); i : loop-i.i < (address_space target); }
+      loop-i-test : { is : loop-i.i < 16; }
+      element-p0 : { value : Float; is : get_elem? args.p0.now loop-i.i ≡ Some element-p0.value; }
+      ranges-start : { start : InRange (floats (plain_float binary64)) element-p0.value; }
+      element-value : { value : Float; is : get_elem? RATE-value loop-i.i ≡ Some element-value.value; }
+      ranges-rate : { rate : InRange (floats (plain_float binary64)) element-value.value; }
+      element-value-2 : { value : Float; is : get_elem? A-value loop-i.i ≡ Some element-value-2.value; }
+      ranges-value : { value : InRange (floats (plain_float binary64)) element-value-2.value; }
+      element-value-3 : { value : Float; is : get_elem? C-value loop-i.i ≡ Some element-value-3.value; }
+      ranges-value-2 : { value : InRange (floats (plain_float binary64)) element-value-3.value; }
+      limit_of-limit : { result : Float; ensures : { value : ⟦specs.LimitNear a c g ps result⟧ where a = element-value-2.value, c = element-value-3.value, g = args.g, ps = args.ps, result = limit_of-limit.result; }; range : InRange (floats (plain_float binary64)) limit_of-limit.result; }
+      if-limit-start : { is : float_lt limit_of-limit.result element-p0.value ≡ true; }
+      -- no longer known: if-limit-start
+      if-limit-start : { is : float_lt limit_of-limit.result element-p0.value ≡ false; }
+      count-best : { result : ℕ; ensures : ⟦value : result ≤ max × specs.SafeUpTo p0 pi k limit result; tight : result < max → specs.PassedAt p0 pi k limit result⟧ where p0 = element-p0.value, pi = args.pi, k = element-value.value, limit = limit_of-limit.result, max = loop-i.best, result = count-best.result; range : count-best.result < (2 ^ 32); }
+      -- no longer known: loop-i-test, element-p0, ranges-start, element-value, ranges-rate, element-value-2, ranges-value, element-value-3, ranges-value-2, limit_of-limit, if-limit-start, count-best
+      loop-i-test : { is : 16 ≤ loop-i.i; }
+    goal returns, line 84 : ⟦specs.Answer p0.now pi g ps max result⟧ where p0 = args.p0, pi = args.pi, g = args.g, ps = args.ps, max = args.max, result = option-Option-make-Some ℕ 0
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ndl.crate.needs use ndl-returns-goal
+      pub ndl-returns {𝓁} : ndl-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      ndl-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //deco/ndl:ndl failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.257s, Critical Path: 3.05s
+INFO: 8 processes: 2 internal, 6 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

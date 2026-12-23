@@ -1,0 +1,85 @@
+#![targets("x86_64-linux")]
+
+//! No-decompression limit for the Buhlmann ZHL-16C nitrogen model with one gradient factor,
+//! at constant depth, in steps of 10 seconds.
+
+/// The share of the pressure gap that each compartment closes in 10 s: 1 - 2^(-10 s / half-time).
+const RATE: [f64; 16] = [
+    0.022840031565754045, 0.014336801359812426, 0.009199386734770677, 0.006225112392870288,
+    0.004269545762670761, 0.00301176178733261, 0.002125262000317827, 0.0014991936573782861,
+    0.0010592966230522833, 0.0007909509380171856, 0.0006175874501086381, 0.0004832494320619191,
+    0.00037869722722236646, 0.0002961728759809447, 0.00023195006348248332, 0.00018191184588104087,
+];
+
+/// The Buhlmann coefficients a, in bar.
+const A: [f64; 16] = [
+    1.1696, 1.0, 0.8618, 0.7562,
+    0.62, 0.5043, 0.441, 0.4,
+    0.375, 0.35, 0.3295, 0.3065,
+    0.2835, 0.261, 0.248, 0.2327,
+];
+
+/// The reciprocals of the Buhlmann coefficients b.
+const C: [f64; 16] = [
+    1.7927572606669058, 1.5351550506601166, 1.3846579894765993, 1.2779552715654952,
+    1.2306177701206005, 1.1856770215793218, 1.1503508570113885, 1.122334455667789,
+    1.0998680158380993, 1.0843634786380394, 1.0730765103551883, 1.0634903754121026,
+    1.0551862403714256, 1.0477787091366304, 1.0414496979795875, 1.0359473738734073,
+];
+
+#[total]
+fn step(p: f64, pi: f64, k: f64) -> f64
+    requires { specs.Pressure p × specs.Pressure pi × specs.Rate k }
+    ensures { specs.Step p pi k result }
+{
+    p + k * (pi - p)
+}
+
+/// Counts the steps that the loading of one compartment stays at or below `limit`, up to `max`.
+#[total]
+fn count(p0: f64, pi: f64, k: f64, limit: f64, max: u32) -> u32
+    requires { specs.Inputs p0 pi k limit × max ≤ 1048576 }
+    ensures { result ≤ max × specs.SafeUpTo p0 pi k limit result }
+    ensures tight { result < max → specs.PassedAt p0 pi k limit result }
+{
+    let mut n: u32 = 0;
+    let mut p = p0;
+    while n < max {
+        let next = step(p, pi, k);
+        if limit < next {
+            return n;
+        }
+        p = next;
+        n += 1;
+    }
+    n
+}
+
+/// The tolerated loading at ambient pressure ps with gradient factor g, less 2^-20 bar.
+#[total]
+fn limit_of(a: f64, c: f64, g: f64, ps: f64) -> f64
+    requires { specs.Coeffs a c g ps }
+    ensures { specs.LimitNear a c g ps result }
+{
+    ps * (g * c + 1.0 - g) + a * g - 0.00000095367431640625
+}
+
+/// How many 10 s steps the diver may stay before a direct ascent to pressure ps breaks the limit,
+/// up to `max`; or `None` if some compartment is already over its limit, or within 2^-18 bar of it.
+#[total]
+pub fn ndl(p0: &[f64; 16], pi: f64, g: f64, ps: f64, max: u32) -> Option<u32>
+    requires { specs.Dive p0.now pi g ps × max ≤ 1048576 }
+    ensures { specs.Answer p0.now pi g ps max result }
+{
+    let mut best = max;
+    for i in 0..16 {
+        let start = p0[i];
+        let rate = RATE[i];
+        let limit = limit_of(A[i], C[i], g, ps);
+        if limit < start {
+            return None;
+        }
+        best = count(start, pi, rate, limit, best);
+    }
+    Some(best)
+}

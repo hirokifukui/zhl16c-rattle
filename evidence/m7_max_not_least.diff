@@ -1,0 +1,11 @@
+--- a/ndl/src/lib.rt
++++ b/ndl/src/lib.rt
+@@ -79,7 +79,7 @@
+         if limit < start {
+             return None;
+         }
+-        best = count(start, pi, rate, limit, best);
++        best = count(start, pi, rate, limit, max);
+     }
+     Some(best)
+ }

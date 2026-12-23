@@ -1,0 +1,284 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+pub mod Real
+pub mod Decay
+pub mod Rates
+pub mod Table
+pub mod Current
+pub mod Join
+pub mod Ostc4
+use Rattle.ndl.crate.needs
+use Prim.Native.Nat as Nat
+from Prim.Native.Nat use suc, ℕ
+from Rattle.lemmas.specs.Estimate use check, literal
+from Rattle.lemmas.specs.Floats use IsFinite, lt_false, lt_true, real
+from Rattle.lemmas.specs.Near use Near, Near-add, Near-mul, Near-sub
+from Rattle.lemmas.specs.Prelude use
+    Float, atom, binary64, fin, follows, inl, inr, linear, of_≡, whole, whole-suc, ℝ, ℝ_field,
+    ≤_of_not-≤, 𝟘, 𝟙, ◌&◌, ◌⊎◌, ◌≡◌, ◌≤◌
+from Rattle.lemmas.specs.Reals use bit, up_to
+from Rattle.ndl.crate.proofs.Real use carry, stays
+from Rattle.ndl.crate.proofs.Join use at, reaches, stays_safe
+from Rattle.ndl.crate.proofs.Table use sizes
+from Rattle.ndl.specs use traj
+from RattleLanguage.Target use address_space
+from std.Path use ap, refl
+from RattleIeee.Bits use of_bits as float_of_bits
+from RattleSep.Proofs.Ieee.Class use NotNan
+
+finite_not_nan : (a : Float) → IsFinite a → NotNan a
+finite_not_nan (fin _ _ _) _ = tt
+finite_not_nan _ never = absurd never
+
+pub step-not_nan_mul-result {𝓁} : needs.step-not_nan_mul-result-goal {𝓁}
+unfolding follows
+step-not_nan_mul-result known =
+    let (hp, hpi, hk) = known.requires in
+    let d = Near-sub binary64 hpi hp (linear tt (reify atom)) in
+    let m = Near-mul binary64 hk d (linear tt (reify atom)) in
+    finite_not_nan _ m.0
+
+pub step-not_nan_add-result {𝓁} : needs.step-not_nan_add-result-goal {𝓁}
+unfolding follows
+step-not_nan_add-result known =
+    let (hp, hpi, hk) = known.requires in
+    let d = Near-sub binary64 hpi hp (linear tt (reify atom)) in
+    let m = Near-mul binary64 hk d (linear tt (reify atom)) in
+    let s = Near-add binary64 hp m (linear tt (reify atom)) in
+    finite_not_nan _ s.0
+
+pub step-returns {𝓁} : needs.step-returns-goal {𝓁}
+unfolding follows
+step-returns known =
+    let (hp, hpi, hk) = known.requires in
+    let d = Near-sub binary64 hpi hp (linear tt (reify atom)) in
+    let m = Near-mul binary64 hk d (linear tt (reify atom)) in
+    let s = Near-add binary64 hp m (linear tt (reify atom)) in
+    (s.0, (linear s.1 (reify atom), linear s.1 (reify atom)))
+
+pub count-loop-n-init {𝓁} : needs.count-loop-n-init-goal {𝓁}
+unfolding follows
+count-loop-n-init known =
+    let start = known.requires.0.0 in
+    (((start.0.0, (linear start.0.1 (reify atom), linear start.0.1 (reify atom))),
+      start.1,
+      linear start.0.1 (reify atom),
+      λ j below. absurd (omega below)),
+     omega)
+
+pub count-step-next-requires {𝓁} : needs.count-step-next-requires-goal {𝓁}
+unfolding follows
+count-step-next-requires known =
+    let inputs = known.requires.0 in
+    let inv = known.loop-n.invariant.0 in
+    let few = up_to 1048576 known.loop-n.n omega in
+    ((inv.0.0, (linear (inv.0.1 & inv.1 & inv.2 & few) (reify atom), linear tt (reify atom))),
+     (inputs.1.0.0, (linear inputs.1.0.1 (reify atom), linear tt (reify atom))),
+     (inputs.2.0.0, (linear inputs.2.0.1 (reify atom), linear tt (reify atom))))
+
+pub count-returns-then-limit-next-clause-tight {𝓁} : needs.count-returns-then-limit-next-clause-tight-goal {𝓁}
+unfolding follows
+count-returns-then-limit-next-clause-tight known =
+    let inputs = known.requires.0 in
+    let inv = known.loop-n.invariant.0 in
+    let n = known.loop-n.n in
+    let step = known.step-next.ensures.value in
+    let k = real known.args.k in
+    let pi = real known.args.pi in
+    let x = traj (real known.args.p0) pi k n in
+    let rate : (𝟘 ≤ k) × (k ≤ 𝟙) = (inputs.2.1, linear inputs.2.0.1 (reify atom)) in
+    let moved = carry x _ pi k _ _ rate inv.0.1.1 step.1.1 in
+    let few = up_to 1048576 (suc n) omega in
+    let grow = of_≡ (whole-suc {R = ℝ} n) in
+    let over = ≤_of_not-≤ _ _
+      (lt_true known.args.limit known.step-next.result inputs.3 step.0 known.if-limit-next.is) in
+    λ _. linear (over & moved & grow & few) (reify atom)
+
+pub count-loop-n-preserved {𝓁} : needs.count-loop-n-preserved-goal {𝓁}
+unfolding follows
+count-loop-n-preserved known =
+    let inputs = known.requires.0 in
+    let inv = known.loop-n.invariant.0 in
+    let n = known.loop-n.n in
+    let step = known.step-next.ensures.value in
+    let k = real known.args.k in
+    let pi = real known.args.pi in
+    let x = traj (real known.args.p0) pi k n in
+    let rate : (𝟘 ≤ k) × (k ≤ 𝟙) = (inputs.2.1, linear inputs.2.0.1 (reify atom)) in
+    let moved = carry x _ pi k _ _ rate inv.0.1.1 step.1.1 in
+    let few = up_to 1048576 (suc n) omega in
+    let grow = of_≡ (whole-suc {R = ℝ} n) in
+    let bx : (𝟘 ≤ x) × (x ≤ whole 7) = (inv.1, inv.2) in
+    let bpi : (𝟘 ≤ pi) × (pi ≤ whole 7) = (inputs.1.1, linear inputs.1.0.1 (reify atom)) in
+    let stay = stays x pi k bx bpi rate in
+    let under =
+      lt_false known.args.limit known.step-next.result inputs.3 step.0 known.if-limit-next.is in
+    let same : known.n.result ≡ suc n = omega in
+    rw same
+      (((step.0, (linear stay (reify atom), linear (moved & grow) (reify atom))),
+        stay.0,
+        stay.1,
+        λ j below.
+          let cases : (j Nat.< n) ⊎ (j ≡ n) = omega in
+          elim cases [
+            | inl earlier ↦ inv.3 j earlier
+            | inr now ↦ rw now (linear (under & moved & grow & few) (reify atom))
+          ]),
+       omega)
+
+pub limit_of-not_nan_mul-result-2 {𝓁} : needs.limit_of-not_nan_mul-result-2-goal {𝓁}
+unfolding follows
+limit_of-not_nan_mul-result-2 known =
+    let (ha, hc, hg, hps) = known.requires in
+    let one : Near 𝟙 (bit 52) (float_of_bits binary64 4607182418800017408) 𝟙 =
+      check (literal binary64 𝟙) (linear tt (reify atom)) in
+    let drop : Near (bit 20) (bit 70) (float_of_bits binary64 4517110426252607488) (bit 20) =
+      check (literal binary64 (bit 20)) (linear tt (reify atom)) in
+    let gc = Near-mul binary64 hg.0 hc.0 (linear tt (reify atom)) in
+    let t1 = Near-add binary64 gc one (linear tt (reify atom)) in
+    let u = Near-sub binary64 t1 hg.0 (linear tt (reify atom)) in
+    let m1 = Near-mul binary64 hps.0 u (linear tt (reify atom)) in
+    let ag = Near-mul binary64 ha.0 hg.0 (linear tt (reify atom)) in
+    let sm = Near-add binary64 m1 ag (linear tt (reify atom)) in
+    let r = Near-sub binary64 sm drop (linear tt (reify atom)) in
+    finite_not_nan _ m1.0
+
+pub limit_of-not_nan_add-result-2 {𝓁} : needs.limit_of-not_nan_add-result-2-goal {𝓁}
+unfolding follows
+limit_of-not_nan_add-result-2 known =
+    let (ha, hc, hg, hps) = known.requires in
+    let one : Near 𝟙 (bit 52) (float_of_bits binary64 4607182418800017408) 𝟙 =
+      check (literal binary64 𝟙) (linear tt (reify atom)) in
+    let drop : Near (bit 20) (bit 70) (float_of_bits binary64 4517110426252607488) (bit 20) =
+      check (literal binary64 (bit 20)) (linear tt (reify atom)) in
+    let gc = Near-mul binary64 hg.0 hc.0 (linear tt (reify atom)) in
+    let t1 = Near-add binary64 gc one (linear tt (reify atom)) in
+    let u = Near-sub binary64 t1 hg.0 (linear tt (reify atom)) in
+    let m1 = Near-mul binary64 hps.0 u (linear tt (reify atom)) in
+    let ag = Near-mul binary64 ha.0 hg.0 (linear tt (reify atom)) in
+    let sm = Near-add binary64 m1 ag (linear tt (reify atom)) in
+    let r = Near-sub binary64 sm drop (linear tt (reify atom)) in
+    finite_not_nan _ sm.0
+
+pub limit_of-not_nan_sub-result-2 {𝓁} : needs.limit_of-not_nan_sub-result-2-goal {𝓁}
+unfolding follows
+limit_of-not_nan_sub-result-2 known =
+    let (ha, hc, hg, hps) = known.requires in
+    let one : Near 𝟙 (bit 52) (float_of_bits binary64 4607182418800017408) 𝟙 =
+      check (literal binary64 𝟙) (linear tt (reify atom)) in
+    let drop : Near (bit 20) (bit 70) (float_of_bits binary64 4517110426252607488) (bit 20) =
+      check (literal binary64 (bit 20)) (linear tt (reify atom)) in
+    let gc = Near-mul binary64 hg.0 hc.0 (linear tt (reify atom)) in
+    let t1 = Near-add binary64 gc one (linear tt (reify atom)) in
+    let u = Near-sub binary64 t1 hg.0 (linear tt (reify atom)) in
+    let m1 = Near-mul binary64 hps.0 u (linear tt (reify atom)) in
+    let ag = Near-mul binary64 ha.0 hg.0 (linear tt (reify atom)) in
+    let sm = Near-add binary64 m1 ag (linear tt (reify atom)) in
+    let r = Near-sub binary64 sm drop (linear tt (reify atom)) in
+    finite_not_nan _ r.0
+
+pub limit_of-returns {𝓁} : needs.limit_of-returns-goal {𝓁}
+unfolding follows
+limit_of-returns known =
+    let (ha, hc, hg, hps) = known.requires in
+    let one : Near 𝟙 (bit 52) (float_of_bits binary64 4607182418800017408) 𝟙 =
+      check (literal binary64 𝟙) (linear tt (reify atom)) in
+    let drop : Near (bit 20) (bit 70) (float_of_bits binary64 4517110426252607488) (bit 20) =
+      check (literal binary64 (bit 20)) (linear tt (reify atom)) in
+    let gc = Near-mul binary64 hg.0 hc.0 (linear tt (reify atom)) in
+    let t1 = Near-add binary64 gc one (linear tt (reify atom)) in
+    let u = Near-sub binary64 t1 hg.0 (linear tt (reify atom)) in
+    let m1 = Near-mul binary64 hps.0 u (linear tt (reify atom)) in
+    let ag = Near-mul binary64 ha.0 hg.0 (linear tt (reify atom)) in
+    let sm = Near-add binary64 m1 ag (linear tt (reify atom)) in
+    let r = Near-sub binary64 sm drop (linear tt (reify atom)) in
+    (r.0, linear r.1 (reify atom), linear r.1 (reify atom))
+
+pub ndl-limit_of-limit-requires {𝓁} : needs.ndl-limit_of-limit-requires-goal {𝓁}
+unfolding follows
+ndl-limit_of-limit-requires known =
+    let i = known.loop-i.i in
+    let below : i Nat.< 16 = omega in
+    let is-k = known.element-value.is in
+    let is-a = known.element-value-2.is in
+    let is-c = known.element-value-3.is in
+    let size = sizes i below _ _ _ is-k is-a is-c in
+    let dive = known.requires.0 in
+    let hp = dive.0 i below _ known.element-p0.is in
+    (size.1, size.2, dive.2, dive.3)
+
+pub ndl-count-best-requires {𝓁} : needs.ndl-count-best-requires-goal {𝓁}
+unfolding follows
+ndl-count-best-requires known =
+    let i = known.loop-i.i in
+    let below : i Nat.< 16 = omega in
+    let is-k = known.element-value.is in
+    let is-a = known.element-value-2.is in
+    let is-c = known.element-value-3.is in
+    let size = sizes i below _ _ _ is-k is-a is-c in
+    let dive = known.requires.0 in
+    let hp = dive.0 i below _ known.element-p0.is in
+    ((hp, dive.1, size.0, known.limit_of-limit.ensures.value.0), omega)
+
+pub ndl-returns-then-limit-start {𝓁} : needs.ndl-returns-then-limit-start-goal {𝓁}
+unfolding follows
+ndl-returns-then-limit-start known =
+    let i = known.loop-i.i in
+    let below : i Nat.< 16 = omega in
+    let is-k = known.element-value.is in
+    let is-a = known.element-value-2.is in
+    let is-c = known.element-value-3.is in
+    let size = sizes i below _ _ _ is-k is-a is-c in
+    let dive = known.requires.0 in
+    let hp = dive.0 i below _ known.element-p0.is in
+    let lim = known.limit_of-limit.ensures.value in
+    let over = ≤_of_not-≤ _ _
+      (lt_true known.limit_of-limit.result known.element-p0.value lim.0 hp.0.0 known.if-limit-start.is) in
+    (i, below, λ row.
+      let it = at known.args.p0.now i i refl below row _ _ _ _ known.element-p0.is is-k is-a is-c in
+      rw it.0 (reaches it.1 hp dive.1 dive.2 dive.3 lim 0 omega (linear over (reify atom))))
+
+pub ndl-loop-i-preserved {𝓁} : needs.ndl-loop-i-preserved-goal {𝓁}
+unfolding follows
+ndl-loop-i-preserved known =
+    let i = known.loop-i.i in
+    let below : i Nat.< 16 = omega in
+    let is-k = known.element-value.is in
+    let is-a = known.element-value-2.is in
+    let is-c = known.element-value-3.is in
+    let size = sizes i below _ _ _ is-k is-a is-c in
+    let dive = known.requires.0 in
+    let hp = dive.0 i below _ known.element-p0.is in
+    let lim = known.limit_of-limit.ensures.value in
+    let inv = known.loop-i.invariant in
+    let best = known.loop-i.best in
+    let next = known.count-best.result in
+    let safe = known.count-best.ensures.value in
+    let start =
+      lt_false known.limit_of-limit.result known.element-p0.value lim.0 hp.0.0 known.if-limit-start.is in
+    let wrap : (i Nat.+ 1) Nat.% address_space known.target ≡ suc i =
+      rw known.wide_words.address_space omega in
+    rw wrap
+      (omega,
+       (λ j under row m most.
+         let cases : (j Nat.< i) ⊎ (j ≡ i) = omega in
+         elim cases [
+           | inl earlier ↦ inv.1 j earlier row m omega
+           | inr now ↦
+             let it = at known.args.p0.now i j now below row _ _ _ _ known.element-p0.is is-k is-a is-c in
+             rw it.0 (stays_safe it.1 hp dive.1 dive.2 dive.3 lim next omega start safe.1 m most)
+         ]),
+       λ early.
+         let cases : (next Nat.< best) ⊎ (next ≡ best) = omega in
+         elim cases [
+           | inl fewer ↦
+             (i, omega, λ row.
+               let it = at known.args.p0.now i i refl below row _ _ _ _ known.element-p0.is is-k is-a is-c in
+               rw it.0
+                 (reaches it.1 hp dive.1 dive.2 dive.3 lim (suc next) omega
+                   (known.count-best.ensures.tight fewer)))
+           | inr same ↦
+             let old = inv.2 omega in
+             (old.0, omega (old.1), λ row. rw same (old.2 row))
+         ])

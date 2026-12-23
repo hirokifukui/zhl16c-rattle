@@ -1,0 +1,57 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //deco/ndl:ndl (0 packages loaded, 0 targets configured)
+Analyzing: target //deco/ndl:ndl (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //deco/ndl:ndl (0 packages loaded, 0 targets configured).
+[7 / 9] Checking the theorem of //deco/ndl:ndl; 1s processwrapper-sandbox
+ERROR: RATTLE/rattle/deco/ndl/BUILD.bazel:3:15: Checking the theorem of //deco/ndl:ndl failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //deco/ndl:ndl) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name ndl --output bazel-out/k8-fastbuild/bin/deco/ndl/ndl.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 127 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+antt: stopped at a definition that it had to unfold, whose body this check was not handed: hand it the library that has the definition, or run the lower steps of the build again [said by antt's panic hook, once for each kind of limit; if nothing catches the limit, the process ends here with status 101]
+error: write it, `⦃test = …⦄`, or `⦃test = _⦄` if the types say what it is; or name an instance on a `use` line
+  --> deco/ndl/proofs/Lib.antt:96:10
+   |
+96 |     λ _. linear (over & moved & grow & few) (reify atom)
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `⦃test⦄` of `linear`, of type `NotByTheseFacts`, is left out, and no instance in scope fits
+      long terms are shown computed here, as a hole's goal is
+      (to paste this, add: from reals.Solver.Poly use NotByTheseFacts)
+
+error: `count` has goals that its tactic doesn't prove
+  --> deco/ndl/src/lib.rt:40:1
+   |
+40 | fn count(p0: f64, pi: f64, k: f64, limit: f64, max: u32) -> u32
+   | ^
+    given loop-n : count-loop-n → Type κ
+    given loop-n-measure : count-loop-n-measure → ℕ
+      -- count-loop-n is { this-call : ThisCall; args : { p0 : Float; pi : Float; k : Float; limit : Float; max : ℕ; }; p0 : Float; pi : Float; k : Float; limit : Float; max : ℕ; n : ℕ; n-initial : ℕ; p : Float; p-initial : Float; }
+      -- count-loop-n-measure is { args : { p0 : Float; pi : Float; k : Float; limit : Float; max : ℕ; }; pi : Float; k : Float; limit : Float; max : ℕ; n : ℕ; p : Float; }
+      this-call : ThisCall
+      args : { p0 : Float; pi : Float; k : Float; limit : Float; max : ℕ; }
+      requires : ⟦specs.Inputs p0 pi k limit × max ≤ 1048576⟧ where p0 = args.p0, pi = args.pi, k = args.k, limit = args.limit, max = args.max
+      ranges : { p0 : InRange (floats (plain_float binary64)) args.p0; pi : InRange (floats (plain_float binary64)) args.pi; k : InRange (floats (plain_float binary64)) args.k; limit : InRange (floats (plain_float binary64)) args.limit; max : args.max < (2 ^ 32); }
+      loop-n : { n : ℕ; p : Float; invariant : count.loop-n { this-call = this-call; args = args; p0 = args.p0; pi = args.pi; k = args.k; limit = args.limit; max = args.max; n = loop-n.n; p = loop-n.p; n-initial = 0; p-initial = args.p0; }; }
+      ranges-loop-n : { n : loop-n.n < (2 ^ 32); p : InRange (floats (plain_float binary64)) loop-n.p; }
+      loop-n-test : { is : loop-n.n < args.max; }
+      step-next : { result : Float; ensures : { value : ⟦specs.Step p pi k result⟧ where p = loop-n.p, pi = args.pi, k = args.k, result = step-next.result; }; range : InRange (floats (plain_float binary64)) step-next.result; }
+      n : { result : ℕ; is : n.result ≡ loop-n.n + 1; range : n.result < (2 ^ 32); }
+      if-limit-next : { is : float_lt args.limit step-next.result ≡ true; }
+    goal returns-then-limit-next, line 52 : ⟦result ≤ max × specs.SafeUpTo p0 pi k limit result⟧ where p0 = args.p0, pi = args.pi, k = args.k, limit = args.limit, max = args.max, result = n.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ndl.crate.needs use count-returns-then-limit-next-goal
+      pub count-returns-then-limit-next {𝓁} : count-returns-then-limit-next-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      count-returns-then-limit-next known = grind_qf
+
+found 2 errors
+INFO: Found 1 target...
+Target //deco/ndl:ndl failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.324s, Critical Path: 3.15s
+INFO: 8 processes: 2 internal, 6 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

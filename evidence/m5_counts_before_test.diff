@@ -1,0 +1,16 @@
+--- a/ndl/src/lib.rt
++++ b/ndl/src/lib.rt
+@@ -46,11 +46,11 @@
+     let mut p = p0;
+     while n < max {
+         let next = step(p, pi, k);
++        p = next;
++        n += 1;
+         if limit < next {
+             return n;
+         }
+-        p = next;
+-        n += 1;
+     }
+     n
+ }

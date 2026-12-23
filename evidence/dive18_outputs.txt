@@ -1,0 +1,4 @@
+46cdce6bc9a1a26dc4f76c7557dc1cb3be6903c45bc3bcfb7b9cdab39d46a3cc  bazel-bin/deco/dive18/dive18
+46cdce6bc9a1a26dc4f76c7557dc1cb3be6903c45bc3bcfb7b9cdab39d46a3cc  bazel-bin/deco/dive18/dive18.verdict
+no axioms file
+dive18 exit status = 43

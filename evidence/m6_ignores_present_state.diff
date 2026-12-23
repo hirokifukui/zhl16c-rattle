@@ -1,0 +1,48 @@
+--- a/ndl/src/lib.rt
++++ b/ndl/src/lib.rt
+@@ -76,9 +76,6 @@
+         let start = p0[i];
+         let rate = RATE[i];
+         let limit = limit_of(A[i], C[i], g, ps);
+-        if limit < start {
+-            return None;
+-        }
+         best = count(start, pi, rate, limit, best);
+     }
+     Some(best)
+--- a/ndl/proofs/Lib.antt
++++ b/ndl/proofs/Lib.antt
+@@ -221,24 +221,6 @@
+     let hp = dive.0 i below _ known.element-p0.is in
+     ((hp, dive.1, size.0, known.limit_of-limit.ensures.value.0), omega)
+ 
+-pub ndl-returns-then-limit-start {𝓁} : needs.ndl-returns-then-limit-start-goal {𝓁}
+-unfolding follows
+-ndl-returns-then-limit-start known =
+-    let i = known.loop-i.i in
+-    let below : i Nat.< 16 = omega in
+-    let is-k = known.element-value.is in
+-    let is-a = known.element-value-2.is in
+-    let is-c = known.element-value-3.is in
+-    let size = sizes i below _ _ _ is-k is-a is-c in
+-    let dive = known.requires.0 in
+-    let hp = dive.0 i below _ known.element-p0.is in
+-    let lim = known.limit_of-limit.ensures.value in
+-    let over = ≤_of_not-≤ _ _
+-      (lt_true known.limit_of-limit.result known.element-p0.value lim.0 hp.0.0 known.if-limit-start.is) in
+-    (i, below, λ row.
+-      let it = at known.args.p0.now i i refl below row _ _ _ _ known.element-p0.is is-k is-a is-c in
+-      rw it.0 (reaches it.1 hp dive.1 dive.2 dive.3 lim 0 omega (linear over (reify atom))))
+-
+ pub ndl-loop-i-preserved {𝓁} : needs.ndl-loop-i-preserved-goal {𝓁}
+ unfolding follows
+ ndl-loop-i-preserved known =
+@@ -256,7 +238,7 @@
+     let next = known.count-best.result in
+     let safe = known.count-best.ensures.value in
+     let start =
+-      lt_false known.limit_of-limit.result known.element-p0.value lim.0 hp.0.0 known.if-limit-start.is in
++      linear (hp.0.1 & hp.1 & lim.1) (reify atom) in
+     let wrap : (i Nat.+ 1) Nat.% address_space known.target ≡ suc i =
+       rw known.wide_words.address_space omega in
+     rw wrap

@@ -1,0 +1,26 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //deco/ndl:ndl (0 packages loaded, 0 targets configured)
+Analyzing: target //deco/ndl:ndl (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //deco/ndl:ndl (0 packages loaded, 0 targets configured).
+[7 / 9] Checking the theorem of //deco/ndl:ndl; 1s processwrapper-sandbox
+ERROR: RATTLE/rattle/deco/ndl/BUILD.bazel:3:15: Checking the theorem of //deco/ndl:ndl failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //deco/ndl:ndl) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name ndl --output bazel-out/k8-fastbuild/bin/deco/ndl/ndl.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 127 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `this_target.target.pointer_align` = 0, `Nat.◌^◌ 2 this_target.target.are_powers.0` = 0. It read 2 hypotheses about numbers, 2 of them from the fields of hypotheses that are records. 1 of them has no atom in common with the goal, directly or through others, and is not absurd by itself. It passed over 2 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+   --> deco/ndl/proofs/Table.antt:140:45
+    |
+140 |       (kept_nonneg 1620) halves omega omega omega in
+    |                                             ^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; to give `omega` a list here, put the call in parentheses, `(omega …)`
+      these don't unfold here, and an `unfolding` line may name them: `reals.Field.CompleteField.◌*◌`
+
+found 1 error
+INFO: Found 1 target...
+Target //deco/ndl:ndl failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.314s, Critical Path: 3.08s
+INFO: 8 processes: 2 internal, 6 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

@@ -1,0 +1,129 @@
+use Prim.Native.Nat as Nat
+from Prim.Native.Nat use suc, zero, ℕ
+from Rattle.lemmas.specs.Near use Near
+from Rattle.lemmas.specs.Prelude use
+    Float, rat, whole, ℚ, ℝ, ℝ_field, 𝟘, 𝟙, ◌*◌, ◌+◌, ◌-◌, ◌//◌, ◌≤◌, ◌≤±◌
+from Rattle.lemmas.specs.Floats use IsFinite, real
+from Rattle.lemmas.specs.Reals use bit
+from RattleGenerated.Prelude use List, None, Option, Some, [], ◌∷◌
+from native.List use get_elem?
+from reals.Analysis.Power use pow
+from reals.Field.Size use ½, ½-pos
+from std.Path use ◌≡◌
+
+-- ---- The model: ZHL-16C, nitrogen
+
+-- Half-times in seconds (5, 8, 12.5, .. 635 min), the coefficients a in bar, and b.
+abbrev pub half_times : List ℕ
+half_times = [ 300, 480, 750, 1110, 1620, 2298, 3258, 4620, 6540, 8760, 11220, 14340, 18300, 23400, 29880, 38100 ]
+
+abbrev pub coeff_a : List ℚ
+coeff_a = [ 11696 // 10000, 10000 // 10000, 8618 // 10000, 7562 // 10000,
+    6200 // 10000, 5043 // 10000, 4410 // 10000, 4000 // 10000,
+    3750 // 10000, 3500 // 10000, 3295 // 10000, 3065 // 10000,
+    2835 // 10000, 2610 // 10000, 2480 // 10000, 2327 // 10000 ]
+
+-- 1 / b, with b = 0.5578, 0.6514, ..
+abbrev pub coeff_c : List ℚ
+coeff_c = [ 10000 // 5578, 10000 // 6514, 10000 // 7222, 10000 // 7825,
+    10000 // 8126, 10000 // 8434, 10000 // 8693, 10000 // 8910,
+    10000 // 9092, 10000 // 9222, 10000 // 9319, 10000 // 9403,
+    10000 // 9477, 10000 // 9544, 10000 // 9602, 10000 // 9653 ]
+
+-- After 10 s, a compartment with a half-time of n seconds keeps this share of its gap to the
+-- inspired pressure: a half to the power 10 / n.
+unfoldable pub kept : ℕ → ℝ
+kept n = pow ½ (½-pos ℝ) (rat (10 // n))
+
+abbrev pub haldane : ℝ → ℝ → ℝ → ℝ
+haldane x pi k = x + k * (pi - x)
+
+-- The loading after n steps, from x.
+abbrev pub traj : ℝ → ℝ → ℝ → ℕ → ℝ
+traj x _ _ zero = x
+traj x pi k (suc n) = haldane (traj x pi k n) pi k
+
+-- The M-value with gradient factor g at pressure ps, where c = 1 / b.
+abbrev pub mvalue : ℝ → ℝ → ℝ → ℝ → ℝ
+mvalue a c g ps = ps * (g * c + 𝟙 - g) + a * g
+
+-- ---- The contract of `ndl`
+
+abbrev pub Within : ℕ → Float → Type 0
+Within top a = Near (whole top) 𝟘 a (real a) × (𝟘 ≤ real a)
+
+-- Loadings and inspired pressure in [0, 7] bar, g in [0, 1], ps in [0, 2] bar.
+abbrev pub Dive : List Float → Float → Float → Float → Type 0
+Dive ps0 pi g ps =
+    ((i : ℕ) → i Nat.< 16 → (p : Float) → get_elem? ps0 i ≡ Some p → Within 7 p)
+    × Within 7 pi × Within 1 g × Within 2 ps
+
+-- Compartment i, by its start p, half-time n, and coefficients a and 1 / b.
+pub record Row (ps0 : List Float) (i : ℕ) : Type 0 where
+  pub p : Float
+  pub n : ℕ
+  pub a : ℚ
+  pub c : ℚ
+  pub starts : get_elem? ps0 i ≡ Some p
+  pub half : get_elem? half_times i ≡ Some n
+  pub is-a : get_elem? coeff_a i ≡ Some a
+  pub is-c : get_elem? coeff_c i ≡ Some c
+
+abbrev pub loading : {ps0 : List Float} {i : ℕ} → Row ps0 i → Float → ℕ → ℝ
+loading row pi j = traj (real row.p) (real pi) (𝟙 - kept row.n) j
+
+abbrev pub tolerated : {ps0 : List Float} {i : ℕ} → Row ps0 i → Float → Float → ℝ
+tolerated row g ps = mvalue (rat row.a) (rat row.c) (real g) (real ps)
+
+-- The compartments before n stay within the M-value from now until step m.
+abbrev pub Safe : List Float → Float → Float → Float → ℕ → ℕ → Type 0
+Safe ps0 pi g ps n m =
+    (i : ℕ) → i Nat.< n → (row : Row ps0 i)
+    → (j : ℕ) → j Nat.≤ m → loading row pi j ≤ tolerated row g ps
+
+-- Some compartment before n is over its M-value at step m, or within 2^-18 bar of it.
+abbrev pub Reached : List Float → Float → Float → Float → ℕ → ℕ → Type 0
+Reached ps0 pi g ps n m =
+    (i : ℕ) × (i Nat.< n)
+    × ((row : Row ps0 i) → tolerated row g ps ≤ loading row pi m + bit 18)
+
+abbrev pub Answer : List Float → Float → Float → Float → ℕ → Option ℕ → Type 0
+Answer ps0 pi g ps most (Some m) =
+    (m Nat.≤ most) × Safe ps0 pi g ps 16 m × (m Nat.< most → Reached ps0 pi g ps 16 (suc m))
+Answer ps0 pi g ps most None = Reached ps0 pi g ps 16 0
+
+-- ---- The helpers' contracts, on the floats' own values
+
+abbrev pub Pressure : Float → Type 0
+Pressure a = Near (whole 8) 𝟘 a (real a)
+
+abbrev pub Rate : Float → Type 0
+Rate a = Near 𝟙 𝟘 a (real a)
+
+abbrev pub Step : Float → Float → Float → Float → Type 0
+Step p pi k r = Near (whole 24) (bit 46) r (haldane (real p) (real pi) (real k))
+
+abbrev pub Inputs : Float → Float → Float → Float → Type 0
+Inputs p0 pi k limit = Within 7 p0 × Within 7 pi × Within 1 k × IsFinite limit
+
+abbrev pub SafeUpTo : Float → Float → Float → Float → ℕ → Type 0
+SafeUpTo p0 pi k limit m =
+    (j : ℕ) → j Nat.< m → traj (real p0) (real pi) (real k) (suc j) ≤ real limit + bit 24
+
+abbrev pub PassedAt : Float → Float → Float → Float → ℕ → Type 0
+PassedAt p0 pi k limit m = real limit ≤ traj (real p0) (real pi) (real k) (suc m) + bit 24
+
+abbrev pub Inv : Float → Float → Float → Float → ℕ → Float → Type 0
+Inv p0 pi k limit n p =
+    Near (whole 8) (whole n * bit 46) p (traj (real p0) (real pi) (real k) n)
+    × (𝟘 ≤ traj (real p0) (real pi) (real k) n)
+    × (traj (real p0) (real pi) (real k) n ≤ whole 7)
+    × SafeUpTo p0 pi k limit n
+
+abbrev pub Coeffs : Float → Float → Float → Float → Type 0
+Coeffs a c g ps = Within 2 a × Within 3 c × Within 1 g × Within 2 ps
+
+abbrev pub LimitNear : Float → Float → Float → Float → Float → Type 0
+LimitNear a c g ps r =
+    let m = mvalue (real a) (real c) (real g) (real ps) in
+    IsFinite r × (real r + bit 21 ≤ m) × (m ≤ real r + bit 19)

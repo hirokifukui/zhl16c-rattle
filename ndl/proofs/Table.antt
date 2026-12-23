@@ -1,0 +1,554 @@
+from RattleGenerated.Prelude use ThisTarget
+mod Table ⦃this_target : ThisTarget⦄ where
+use Prim.Native.Nat as Nat
+from Prim.Native.Nat use suc, zero, ℕ
+from Rattle.lemmas.specs.Estimate use check, literal
+from Rattle.lemmas.specs.Floats use real
+from Rattle.lemmas.specs.Prelude use
+    Float, atom, binary64, follows, linear, rat, refl, whole, ℚ, ℝ, ℝ_field, 𝟘, 𝟙, ◌&◌, ◌*◌,
+    ◌+◌, ◌-◌, ◌//◌, ◌≡◌, ◌≤±◌, ◌≤◌
+from Rattle.lemmas.specs.Near use Near
+from Rattle.lemmas.specs.Reals use bit
+from Rattle.ndl.crate.proofs.Decay use S, down, up
+from Rattle.ndl.crate.proofs.Rates use bracket, ten_halvings, kept_nonneg
+from Rattle.ndl.specs use Within, kept
+from Rattle.ndl.specs use Row, coeff_a, coeff_c, half_times
+from RattleGenerated.Prelude use List, None, Option, Some, [], ◌∷◌
+from RattleIeee.Bits use of_bits as float_of_bits
+from native.List use get_elem?
+from std.Path use ap, sym, ◌∙◌
+from reals.Field.FieldLaws use ≤_antisymm
+
+-- What a compartment's constants have to do with its half-time n and its coefficients.
+pub record Entry (n : ℕ) (true_a true_c : ℚ) (k a c : Float) : Type 0 where
+  pub rate : Within 1 k
+  pub share : (𝟘 ≤ kept n) × (kept n ≤ 𝟙)
+  pub near-k : real k - (𝟙 - kept n) ≤± bit 50
+  pub is-a : Within 2 a
+  pub near-a : real a - rat true_a ≤± bit 50
+  pub is-c : Within 3 c
+  pub near-c : real c - rat true_c ≤± bit 50
+
+-- Compartment 1: half-time 300 s
+pub entry-0 : Entry 300 (11696 // 10000) (10000 // 5578) (float_of_bits binary64 4582240412297938194)
+    (float_of_bits binary64 4607946229296819444) (float_of_bits binary64 4610752680103752140)
+unfolding follows
+entry-0 =
+    let halves = ten_halvings 300
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 300 77418588781541813613286653952 77418588781541883982030831616 (kept 300) (whole S) refl
+      (kept_nonneg 300) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4582240412297938194) (rat (3291595444757129 // 144115188075855872)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4607946229296819444) (rat (11696 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4610752680103752140) (rat (10000 // 5578)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 300, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 2: half-time 480 s
+pub entry-1 : Entry 480 (10000 // 10000) (10000 // 6514) (float_of_bits binary64 4579418225078555656)
+    (float_of_bits binary64 4607182418800017408) (float_of_bits binary64 4609592542886755748)
+unfolding follows
+entry-1 =
+    let halves = ten_halvings 480
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 480 78092284086194357570530967552 78092284086194427939275145216 (kept 480) (whole S) refl
+      (kept_nonneg 480) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4579418225078555656) (rat (1033075412187777 // 72057594037927936)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4607182418800017408) (rat (10000 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4609592542886755748) (rat (10000 // 6514)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 480, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 3: half-time 750 s
+pub entry-2 : Entry 750 (8618 // 10000) (10000 // 7222) (float_of_bits binary64 4576456707178909479)
+    (float_of_bits binary64 4605937623863012203) (float_of_bits binary64 4608914764378089305)
+unfolding follows
+entry-2 =
+    let halves = ten_halvings 750
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 750 78499312007010323656496644096 78499312007010394025240821760 (kept 750) (whole S) refl
+      (kept_nonneg 750) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4576456707178909479) (rat (5303085397856039 // 576460752303423488)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4605937623863012203) (rat (8618 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4608914764378089305) (rat (10000 // 7222)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 750, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 4: half-time 1110 s
+pub entry-3 : Entry 1110 (7562 // 10000) (10000 // 7825) (float_of_bits binary64 4573827088100017686)
+    (float_of_bits binary64 4604986463621711554) (float_of_bits binary64 4608434218057465437)
+unfolding follows
+entry-3 =
+    let halves = ten_halvings 1110
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 1110 78734958297932414281834299392 78734958297932484650578477056 (kept 1110) (whole S) refl
+      (kept_nonneg 1110) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4573827088100017686) (rat (3588532973167371 // 576460752303423488)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4604986463621711554) (rat (7562 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4608434218057465437) (rat (10000 // 7825)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 1110, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 5: half-time 1620 s
+pub entry-4 : Entry 1620 (6200 // 10000) (10000 // 8126) (float_of_bits binary64 4571572473278369106)
+    (float_of_bits binary64 4603759683083215831) (float_of_bits binary64 4608221028903597559)
+unfolding follows
+entry-4 =
+    let halves = ten_halvings 1620
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 1620 78889894248717334664311734272 78889894248717405033055911936 (kept 1620) (whole S) refl
+      (kept_nonneg 1620) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4571572473278369106) (rat (2461225562343081 // 576460752303423488)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4603759683083215831) (rat (6200 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4608221028903597559) (rat (10000 // 8126)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 1620, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 6: half-time 2298 s
+pub entry-5 : Entry 2298 (5043 // 10000) (10000 // 8434) (float_of_bits binary64 4569091072389050287)
+    (float_of_bits binary64 4602717550129442298) (float_of_bits binary64 4608018633765213305)
+unfolding follows
+entry-5 =
+    let halves = ten_halvings 2298
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 2298 78989546161923263148958154752 78989546161923333517702332416 (kept 2298) (whole S) refl
+      (kept_nonneg 2298) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4569091072389050287) (rat (6944649862737839 // 2305843009213693952)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4602717550129442298) (rat (5043 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4608018633765213305) (rat (10000 // 8434)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 2298, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 7: half-time 3258 s
+pub entry-6 : Entry 3258 (4410 // 10000) (10000 // 8693) (float_of_bits binary64 4567046943052492821)
+    (float_of_bits binary64 4601615969660587475) (float_of_bits binary64 4607859538863628732)
+unfolding follows
+entry-6 =
+    let halves = ten_halvings 3258
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 3258 79059781911117731098515210240 79059781911117801467259387904 (kept 3258) (whole S) refl
+      (kept_nonneg 3258) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4567046943052492821) (rat (4900520526180373 // 2305843009213693952)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4601615969660587475) (rat (4410 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4607859538863628732) (rat (10000 // 8693)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 3258, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 8: half-time 4620 s
+pub entry-7 : Entry 4620 (4000 // 10000) (10000 // 8910) (float_of_bits binary64 4564556633327588414)
+    (float_of_bits binary64 4600877379321698714) (float_of_bits binary64 4607733364208977435)
+unfolding follows
+entry-7 =
+    let halves = ten_halvings 4620
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 4620 79109384155537181225827434496 79109384155537251594571612160 (kept 4620) (whole S) refl
+      (kept_nonneg 4620) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4564556633327588414) (rat (3456905214323231 // 2305843009213693952)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4600877379321698714) (rat (4000 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4607733364208977435) (rat (10000 // 8910)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 4620, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 9: half-time 6540 s
+pub entry-8 : Entry 6540 (3750 // 10000) (10000 // 9092) (float_of_bits binary64 4562527966324839514)
+    (float_of_bits binary64 4600427019358961664) (float_of_bits binary64 4607632184358932103)
+unfolding follows
+entry-8 =
+    let halves = ten_halvings 6540
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 6540 79144236389262304696227332096 79144236389262375064971509760 (kept 6540) (whole S) refl
+      (kept_nonneg 6540) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4562527966324839514) (rat (2442571712948781 // 2305843009213693952)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4600427019358961664) (rat (3750 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4607632184358932103) (rat (10000 // 9092)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 6540, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 10: half-time 8760 s
+pub entry-9 : Entry 8760 (3500 // 10000) (10000 // 9222) (float_of_bits binary64 4560434458035803221)
+    (float_of_bits binary64 4599976659396224614) (float_of_bits binary64 4607562358130975361)
+unfolding follows
+entry-9 =
+    let halves = ten_halvings 8760
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 8760 79165496924806267006693146624 79165496924806337375437324288 (kept 8760) (whole S) refl
+      (kept_nonneg 8760) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4560434458035803221) (rat (7295234764231765 // 9223372036854775808)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4599976659396224614) (rat (3500 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4607562358130975361) (rat (10000 // 9222)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 8760, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 11: half-time 11220 s
+pub entry-10 : Entry 11220 (3295 // 10000) (10000 // 9319) (float_of_bits binary64 4558835462089215913)
+    (float_of_bits binary64 4599607364226780234) (float_of_bits binary64 4607511526144822570)
+unfolding follows
+entry-10 =
+    let halves = ten_halvings 11220
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 11220 79179232195400325108030504960 79179232195400395476774682624 (kept 11220) (whole S) refl
+      (kept_nonneg 11220) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4558835462089215913) (rat (5696238817644457 // 9223372036854775808)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4599607364226780234) (rat (3295 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4607511526144822570) (rat (10000 // 9319)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 11220, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 12: half-time 14340 s
+pub entry-11 : Entry 14340 (3065 // 10000) (10000 // 9403) (float_of_bits binary64 4557550002241212673)
+    (float_of_bits binary64 4599193033061062148) (float_of_bits binary64 4607468354031064966)
+unfolding follows
+entry-11 =
+    let halves = ten_halvings 14340
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 14340 79189875549725974738507923456 79189875549726045107252101120 (kept 14340) (whole S) refl
+      (kept_nonneg 14340) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4557550002241212673) (rat (8914378597011713 // 18446744073709551616)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4599193033061062148) (rat (3065 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4607468354031064966) (rat (10000 // 9403)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 14340, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 13: half-time 18300 s
+pub entry-12 : Entry 18300 (2835 // 10000) (10000 // 9477) (float_of_bits binary64 4555621354476195388)
+    (float_of_bits binary64 4598778701895344062) (float_of_bits binary64 4607430955531590139)
+unfolding follows
+entry-12 =
+    let halves = ten_halvings 18300
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 18300 79198159028802227470457634816 79198159028802297839201812480 (kept 18300) (whole S) refl
+      (kept_nonneg 18300) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4555621354476195388) (rat (1746432707998607 // 4611686018427387904)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4598778701895344062) (rat (2835 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4607430955531590139) (rat (10000 // 9477)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 18300, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 14: half-time 23400 s
+pub entry-13 : Entry 23400 (2610 // 10000) (10000 // 9544) (float_of_bits binary64 4554099048888995966)
+    (float_of_bits binary64 4598373377928880718) (float_of_bits binary64 4607397594976681380)
+unfolding follows
+entry-13 =
+    let halves = ten_halvings 23400
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 23400 79204697281513767064177737728 79204697281513837432921915392 (kept 23400) (whole S) refl
+      (kept_nonneg 23400) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4554099048888995966) (rat (2731712622397503 // 9223372036854775808)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4598373377928880718) (rat (2610 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4607397594976681380) (rat (10000 // 9544)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 23400, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 15: half-time 29880 s
+pub entry-14 : Entry 29880 (2480 // 10000) (10000 // 9602) (float_of_bits binary64 4552689470934714571)
+    (float_of_bits binary64 4598103161951238488) (float_of_bits binary64 4607369091644392898)
+unfolding follows
+entry-14 =
+    let halves = ten_halvings 29880
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 29880 79209785536939518290630279168 79209785536939588659374456832 (kept 29880) (whole S) refl
+      (kept_nonneg 29880) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4552689470934714571) (rat (8557446917884107 // 36893488147419103232)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4598103161951238488) (rat (2480 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4607369091644392898) (rat (10000 // 9602)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 29880, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- Compartment 16: half-time 38100 s
+pub entry-15 : Entry 38100 (2327 // 10000) (10000 // 9653) (float_of_bits binary64 4550843386546717776)
+    (float_of_bits binary64 4597551921356848339) (float_of_bits binary64 4607344311379598633)
+unfolding follows
+entry-15 =
+    let halves = ten_halvings 38100
+      (≤_antisymm _ _ (linear tt (reify atom)) (linear tt (reify atom))) in
+    let q = bracket 38100 79213749972975569495369187328 79213749972975639864113364992 (kept 38100) (whole S) refl
+      (kept_nonneg 38100) halves omega omega omega in
+    let k : Near 𝟙 (bit 52) (float_of_bits binary64 4550843386546717776) (rat (419460158117957 // 2305843009213693952)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let a : Near (whole 2) (bit 51) (float_of_bits binary64 4597551921356848339) (rat (2327 // 10000)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    let c : Near (whole 3) (bit 51) (float_of_bits binary64 4607344311379598633) (rat (10000 // 9653)) =
+      check (literal binary64 _) (linear tt (reify atom)) in
+    record {
+      rate = ((k.0, (linear k.1 (reify atom), linear tt (reify atom))), linear k.1 (reify atom));
+      share = (kept_nonneg 38100, linear q (reify atom));
+      near-k = linear (k.1 & q) (reify atom);
+      is-a = ((a.0, (linear a.1 (reify atom), linear tt (reify atom))), linear a.1 (reify atom));
+      near-a = linear a.1 (reify atom);
+      is-c = ((c.0, (linear c.1 (reify atom), linear tt (reify atom))), linear c.1 (reify atom));
+      near-c = linear c.1 (reify atom);
+    }
+
+-- The code's constants, by their bits.
+abbrev pub rates : List Float
+rates = [ float_of_bits binary64 4582240412297938194,
+    float_of_bits binary64 4579418225078555656,
+    float_of_bits binary64 4576456707178909479,
+    float_of_bits binary64 4573827088100017686,
+    float_of_bits binary64 4571572473278369106,
+    float_of_bits binary64 4569091072389050287,
+    float_of_bits binary64 4567046943052492821,
+    float_of_bits binary64 4564556633327588414,
+    float_of_bits binary64 4562527966324839514,
+    float_of_bits binary64 4560434458035803221,
+    float_of_bits binary64 4558835462089215913,
+    float_of_bits binary64 4557550002241212673,
+    float_of_bits binary64 4555621354476195388,
+    float_of_bits binary64 4554099048888995966,
+    float_of_bits binary64 4552689470934714571,
+    float_of_bits binary64 4550843386546717776 ]
+
+-- The code's constants, by their bits.
+abbrev pub as_bits_a : List Float
+as_bits_a = [ float_of_bits binary64 4607946229296819444,
+    float_of_bits binary64 4607182418800017408,
+    float_of_bits binary64 4605937623863012203,
+    float_of_bits binary64 4604986463621711554,
+    float_of_bits binary64 4603759683083215831,
+    float_of_bits binary64 4602717550129442298,
+    float_of_bits binary64 4601615969660587475,
+    float_of_bits binary64 4600877379321698714,
+    float_of_bits binary64 4600427019358961664,
+    float_of_bits binary64 4599976659396224614,
+    float_of_bits binary64 4599607364226780234,
+    float_of_bits binary64 4599193033061062148,
+    float_of_bits binary64 4598778701895344062,
+    float_of_bits binary64 4598373377928880718,
+    float_of_bits binary64 4598103161951238488,
+    float_of_bits binary64 4597551921356848339 ]
+
+-- The code's constants, by their bits.
+abbrev pub as_bits_c : List Float
+as_bits_c = [ float_of_bits binary64 4610752680103752140,
+    float_of_bits binary64 4609592542886755748,
+    float_of_bits binary64 4608914764378089305,
+    float_of_bits binary64 4608434218057465437,
+    float_of_bits binary64 4608221028903597559,
+    float_of_bits binary64 4608018633765213305,
+    float_of_bits binary64 4607859538863628732,
+    float_of_bits binary64 4607733364208977435,
+    float_of_bits binary64 4607632184358932103,
+    float_of_bits binary64 4607562358130975361,
+    float_of_bits binary64 4607511526144822570,
+    float_of_bits binary64 4607468354031064966,
+    float_of_bits binary64 4607430955531590139,
+    float_of_bits binary64 4607397594976681380,
+    float_of_bits binary64 4607369091644392898,
+    float_of_bits binary64 4607344311379598633 ]
+
+abbrev unwrap : {A : Type 0} → Option A → A → A
+unwrap (Some x) _ = x
+unwrap None d = d
+
+pub same : {A : Type 0} {x y : A} → Some x ≡ Some y → x ≡ y
+same {x} e = ap (λ o. unwrap o x) e
+
+move : {n n' : ℕ} {ta ta' tc tc' : ℚ} {k k' a a' c c' : Float}
+    → Entry n ta tc k a c
+    → Some k ≡ Some k' → Some a ≡ Some a' → Some c ≡ Some c'
+    → Some n ≡ Some n' → Some ta ≡ Some ta' → Some tc ≡ Some tc'
+    → Entry n' ta' tc' k' a' c'
+move it k a c n ta tc =
+    rw (← same k, ← same a, ← same c, ← same n, ← same ta, ← same tc) it
+
+-- The constants in the code are those of the model, compartment by compartment.
+pub lookup : (i : ℕ) → i Nat.< 16
+    → (k a c : Float) → get_elem? rates i ≡ Some k → get_elem? as_bits_a i ≡ Some a → get_elem? as_bits_c i ≡ Some c
+    → (n : ℕ) (ta tc : ℚ)
+    → get_elem? half_times i ≡ Some n → get_elem? coeff_a i ≡ Some ta → get_elem? coeff_c i ≡ Some tc
+    → Entry n ta tc k a c
+lookup (zero) _ _ _ _ k a c _ _ _ n ta tc = move entry-0 k a c n ta tc
+lookup (suc (zero)) _ _ _ _ k a c _ _ _ n ta tc = move entry-1 k a c n ta tc
+lookup (suc (suc (zero))) _ _ _ _ k a c _ _ _ n ta tc = move entry-2 k a c n ta tc
+lookup (suc (suc (suc (zero)))) _ _ _ _ k a c _ _ _ n ta tc = move entry-3 k a c n ta tc
+lookup (suc (suc (suc (suc (zero))))) _ _ _ _ k a c _ _ _ n ta tc = move entry-4 k a c n ta tc
+lookup (suc (suc (suc (suc (suc (zero)))))) _ _ _ _ k a c _ _ _ n ta tc = move entry-5 k a c n ta tc
+lookup (suc (suc (suc (suc (suc (suc (zero))))))) _ _ _ _ k a c _ _ _ n ta tc = move entry-6 k a c n ta tc
+lookup (suc (suc (suc (suc (suc (suc (suc (zero)))))))) _ _ _ _ k a c _ _ _ n ta tc = move entry-7 k a c n ta tc
+lookup (suc (suc (suc (suc (suc (suc (suc (suc (zero))))))))) _ _ _ _ k a c _ _ _ n ta tc = move entry-8 k a c n ta tc
+lookup (suc (suc (suc (suc (suc (suc (suc (suc (suc (zero)))))))))) _ _ _ _ k a c _ _ _ n ta tc = move entry-9 k a c n ta tc
+lookup (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (zero))))))))))) _ _ _ _ k a c _ _ _ n ta tc = move entry-10 k a c n ta tc
+lookup (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (zero)))))))))))) _ _ _ _ k a c _ _ _ n ta tc = move entry-11 k a c n ta tc
+lookup (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (zero))))))))))))) _ _ _ _ k a c _ _ _ n ta tc = move entry-12 k a c n ta tc
+lookup (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (zero)))))))))))))) _ _ _ _ k a c _ _ _ n ta tc = move entry-13 k a c n ta tc
+lookup (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (zero))))))))))))))) _ _ _ _ k a c _ _ _ n ta tc = move entry-14 k a c n ta tc
+lookup (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (zero)))))))))))))))) _ _ _ _ k a c _ _ _ n ta tc = move entry-15 k a c n ta tc
+lookup (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (i))))))))))))))))) small _ _ _ _ _ _ _ _ _ _ _ _ = absurd (omega small)
+
+clamp : {n : ℕ} {ta tc : ℚ} {k k' a a' c c' : Float}
+    → Entry n ta tc k a c
+    → Some k ≡ Some k' → Some a ≡ Some a' → Some c ≡ Some c'
+    → Within 1 k' × Within 2 a' × Within 3 c'
+clamp it k a c = rw (← same k, ← same a, ← same c) (it.rate, it.is-a, it.is-c)
+
+pub sizes : (i : ℕ) → i Nat.< 16
+    → (k a c : Float)
+    → get_elem? rates i ≡ Some k → get_elem? as_bits_a i ≡ Some a → get_elem? as_bits_c i ≡ Some c
+    → Within 1 k × Within 2 a × Within 3 c
+sizes (zero) _ _ _ _ k a c = clamp entry-0 k a c
+sizes (suc (zero)) _ _ _ _ k a c = clamp entry-1 k a c
+sizes (suc (suc (zero))) _ _ _ _ k a c = clamp entry-2 k a c
+sizes (suc (suc (suc (zero)))) _ _ _ _ k a c = clamp entry-3 k a c
+sizes (suc (suc (suc (suc (zero))))) _ _ _ _ k a c = clamp entry-4 k a c
+sizes (suc (suc (suc (suc (suc (zero)))))) _ _ _ _ k a c = clamp entry-5 k a c
+sizes (suc (suc (suc (suc (suc (suc (zero))))))) _ _ _ _ k a c = clamp entry-6 k a c
+sizes (suc (suc (suc (suc (suc (suc (suc (zero)))))))) _ _ _ _ k a c = clamp entry-7 k a c
+sizes (suc (suc (suc (suc (suc (suc (suc (suc (zero))))))))) _ _ _ _ k a c = clamp entry-8 k a c
+sizes (suc (suc (suc (suc (suc (suc (suc (suc (suc (zero)))))))))) _ _ _ _ k a c = clamp entry-9 k a c
+sizes (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (zero))))))))))) _ _ _ _ k a c = clamp entry-10 k a c
+sizes (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (zero)))))))))))) _ _ _ _ k a c = clamp entry-11 k a c
+sizes (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (zero))))))))))))) _ _ _ _ k a c = clamp entry-12 k a c
+sizes (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (zero)))))))))))))) _ _ _ _ k a c = clamp entry-13 k a c
+sizes (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (zero))))))))))))))) _ _ _ _ k a c = clamp entry-14 k a c
+sizes (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (zero)))))))))))))))) _ _ _ _ k a c = clamp entry-15 k a c
+sizes (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (i))))))))))))))))) small _ _ _ _ _ _ = absurd (omega small)
